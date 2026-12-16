@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
 import { Button } from '../Button/Button';
+import { ParticleText } from '../ParticleText/ParticleText';
 import styles from './MarqueeHero.module.css';
 
 export interface ShowcaseImage {
@@ -9,7 +9,6 @@ export interface ShowcaseImage {
 
 interface MarqueeHeroProps {
   tagline: string;
-  title: ReactNode;
   description: string;
   ctaText: string;
   ctaTo: string;
@@ -20,7 +19,6 @@ interface MarqueeHeroProps {
 
 export function MarqueeHero({
   tagline,
-  title,
   description,
   ctaText,
   ctaTo,
@@ -49,11 +47,18 @@ export function MarqueeHero({
 
   return (
     <section className={styles.hero} aria-labelledby="hero-heading">
-      <div className={styles.content}>
+      <ParticleText text="ANE" />
+      <h1 id="hero-heading" className="sr-only">
+        ANE
+      </h1>
+
+      <div className={styles.topBar}>
         <p className={styles.tagline}>{tagline}</p>
-        <h1 id="hero-heading" className={styles.title}>
-          {title}
-        </h1>
+      </div>
+
+      <div className={styles.spacer} aria-hidden="true" />
+
+      <div className={styles.bottomContent}>
         <p className={styles.description}>{description}</p>
         <div className={styles.ctaWrap}>
           <Button to={ctaTo}>{ctaText}</Button>

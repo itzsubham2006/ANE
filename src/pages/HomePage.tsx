@@ -18,13 +18,6 @@ export function HomePage() {
     <>
       <MarqueeHero
         tagline="Anything and Everything — Built to Order"
-        title={
-          <>
-            Digital Growth &amp;
-            <br />
-            3D Craft, Done Right
-          </>
-        }
         description="ANE delivers SEO, custom websites, business automation, and 3D painting tailored to what your project actually needs."
         ctaText="Start a request"
         ctaTo="/request"
