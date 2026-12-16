@@ -9,13 +9,6 @@ import styles from './ServicesPage.module.css';
 type FilterValue = 'All' | ServiceCategory;
 const FILTERS: FilterValue[] = ['All', 'Digital', 'Automation', '3D & Craft'];
 
-const SERVICE_IMAGES: Record<string, string> = {
-  seo: '/showcase/seo.svg',
-  websites: '/showcase/websites.svg',
-  automation: '/showcase/automation.svg',
-  '3d-painting': '/showcase/painting-3d.svg',
-};
-
 export function ServicesPage() {
   const navigate = useNavigate();
   const [selected, setSelected] = useState<FilterValue>('All');
@@ -28,7 +21,7 @@ export function ServicesPage() {
 
   const reelItems: HaloReelItem[] = filtered.map((service) => ({
     id: service.id,
-    src: SERVICE_IMAGES[service.id] ?? '/showcase/seo.svg',
+    src: service.image,
     alt: service.title,
     title: service.title,
     subtitle: service.category,

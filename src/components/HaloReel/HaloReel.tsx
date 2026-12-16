@@ -313,6 +313,8 @@ export function HaloReel({
               <img
                 src={item.src}
                 alt={decorative ? '' : (item.alt ?? item.title ?? '')}
+                loading="lazy"
+                decoding="async"
                 draggable={false}
                 className={styles.cardImg}
               />

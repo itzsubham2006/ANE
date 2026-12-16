@@ -35,7 +35,7 @@ export function RequestPage() {
         <div className={styles.header}>
           <h1 className={styles.title}>Request a service</h1>
           <p className={styles.lead}>
-            Tell us what you need—SEO, a custom website, business automation, 3D painting, or a
+            Tell us what you need—SEO, a custom website, business automation, 3D printing, or a
             combination.
           </p>
         </div>

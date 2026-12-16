@@ -11,7 +11,7 @@ const FOOTER_GROUPS = [
       { label: 'SEO & Search Growth', to: '/services/seo' },
       { label: 'Custom Websites', to: '/services/websites' },
       { label: 'Business Automation', to: '/services/automation' },
-      { label: '3D Painting', to: '/services/3d-painting' },
+      { label: '3D Printing', to: '/services/3d-printing' },
     ],
   },
   {
@@ -105,7 +105,7 @@ export function Footer() {
               <span>ANE</span>
             </Link>
             <p className={styles.tagline}>
-              Anything and Everything — SEO, custom websites, business automation, and 3D painting
+              Anything and Everything — SEO, custom websites, business automation, and 3D printing
               built to order.
             </p>
           </div>

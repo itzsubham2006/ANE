@@ -12,7 +12,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: 'services-scope',
     question: 'What services does ANE provide?',
     answer:
-      'ANE delivers search engine optimization (SEO), custom website development, business workflow automation, and 3D painting—scoped to what your project requires.',
+      'ANE delivers search engine optimization (SEO), custom website development, business workflow automation, and 3D printing—scoped to what your project requires.',
   },
   {
     id: 'combine-services',
@@ -21,10 +21,10 @@ const FAQ_ITEMS: FaqItem[] = [
       'Yes. For example, we can build your website, configure technical SEO from day one, and connect lead-capture automation in a single engagement.',
   },
   {
-    id: '3d-painting',
-    question: 'How does the 3D painting process work?',
+    id: '3d-printing',
+    question: 'How does the 3D printing process work?',
     answer:
-      'Share your model, concept, or reference requirements through the request page. We confirm surface prep, color planning, and finish details before starting.',
+      'Share your 3D model, dimensions, or concept through the request page. We confirm material, tolerances, and finish details before printing.',
   },
   {
     id: 'start-project',

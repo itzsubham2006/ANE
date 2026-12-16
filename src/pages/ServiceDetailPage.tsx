@@ -4,13 +4,6 @@ import { StateBox } from '../components/StateBox/StateBox';
 import { CORE_SERVICES } from '../data/services';
 import styles from './ServiceDetailPage.module.css';
 
-const SERVICE_IMAGES: Record<string, string> = {
-  seo: '/showcase/seo.svg',
-  websites: '/showcase/websites.svg',
-  automation: '/showcase/automation.svg',
-  '3d-painting': '/showcase/painting-3d.svg',
-};
-
 export function ServiceDetailPage() {
   const { serviceId } = useParams<{ serviceId: string }>();
   const service = CORE_SERVICES.find((item) => item.id === serviceId);
@@ -52,8 +45,9 @@ export function ServiceDetailPage() {
 
         <div className={styles.mediaBox}>
           <img
-            src={SERVICE_IMAGES[service.id] ?? '/showcase/seo.svg'}
+            src={service.image}
             alt={`${service.title} preview`}
+            decoding="async"
             className={styles.mediaImg}
           />
         </div>

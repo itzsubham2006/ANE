@@ -3,18 +3,11 @@ import { CORE_SERVICES } from '../../data/services';
 import { Button } from '../Button/Button';
 import styles from './FeaturesPanel.module.css';
 
-const SERVICE_IMAGES: Record<string, string> = {
-  seo: '/showcase/seo.svg',
-  websites: '/showcase/websites.svg',
-  automation: '/showcase/automation.svg',
-  '3d-painting': '/showcase/painting-3d.svg',
-};
-
 const SHORT_LABELS: Record<string, string> = {
   seo: 'SEO',
   websites: 'Websites',
   automation: 'Automation',
-  '3d-painting': '3D Painting',
+  '3d-printing': '3D Printing',
 };
 
 const RING_SLOTS = Array.from({ length: 12 }, (_, i) => i % CORE_SERVICES.length);
@@ -198,7 +191,7 @@ export function FeaturesPanel() {
                       .join(' ')}
                   >
                     <img
-                      src={SERVICE_IMAGES[service.id] ?? '/showcase/seo.svg'}
+                      src={service.gallery[Math.floor(slotIdx / 4) % service.gallery.length] ?? service.image}
                       alt=""
                       loading="lazy"
                       decoding="async"
@@ -233,8 +226,9 @@ export function FeaturesPanel() {
                 <h3 className={styles.ringCenterTitle}>{activeService.title}</h3>
                 <div className={styles.ringCenterImgWrap}>
                   <img
-                    src={SERVICE_IMAGES[activeService.id] ?? '/showcase/seo.svg'}
+                    src={activeService.image}
                     alt={`${activeService.title} preview`}
+                    decoding="async"
                     className={styles.ringCardImg}
                   />
                 </div>
@@ -252,8 +246,9 @@ export function FeaturesPanel() {
                 <h3 className={styles.detailTitle}>{activeService.title}</h3>
                 <div className={styles.detailMedia}>
                   <img
-                    src={SERVICE_IMAGES[activeService.id] ?? '/showcase/seo.svg'}
+                    src={activeService.image}
                     alt={`${activeService.title} preview`}
+                    decoding="async"
                     className={styles.ringCardImg}
                   />
                 </div>
@@ -311,8 +306,10 @@ export function FeaturesPanel() {
                       }}
                     >
                       <img
-                        src={SERVICE_IMAGES[service.id] ?? '/showcase/seo.svg'}
+                        src={service.image}
                         alt=""
+                        loading="lazy"
+                        decoding="async"
                         className={styles.ringCardImg}
                       />
                     </button>
