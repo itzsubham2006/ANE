@@ -21,8 +21,8 @@ export function ServiceCard({ service }: ServiceCardProps) {
         ))}
       </ul>
       <div className={styles.action}>
-        <Button to={`/request?service=${service.id}`} variant="secondary">
-          Request this service
+        <Button to={`/services/${service.id}`} variant="secondary">
+          View details
         </Button>
       </div>
     </article>

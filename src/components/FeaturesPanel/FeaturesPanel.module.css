@@ -1,142 +1,185 @@
 .section {
   padding-block: var(--space-12);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-8);
-}
-
-.heading {
-  font-size: var(--text-2xl);
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
   margin-bottom: var(--space-6);
 }
 
-.list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.itemBtn {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--color-ink-muted);
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
-}
-
-.itemBtn:hover {
-  color: var(--color-ink);
-  background-color: var(--color-surface);
-  transform: translateX(4px);
-}
-
-.itemBtnActive {
-  border-color: var(--color-ink);
-  background-color: var(--color-surface);
-  color: var(--color-ink);
-}
-
-.badge {
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 9999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+.eyebrow {
   font-family: var(--font-display);
   font-size: var(--text-xs);
-  font-weight: 700;
-  background-color: var(--color-surface-muted);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--color-ink-muted);
 }
 
-.itemBtnActive .badge {
-  background-color: var(--color-ink);
-  color: var(--color-surface);
-}
-
-.itemTitle {
-  font-family: var(--font-display);
-  font-size: var(--text-base);
-  font-weight: 600;
-}
-
-.mobilePanel {
-  margin-top: var(--space-2);
-}
-
-.desktopPanel {
-  display: none;
-}
-
-.panelCard {
+.backBtn {
+  padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.backBtn:hover {
+  border-color: var(--color-ink);
+  background-color: var(--color-surface);
+}
+
+.stageWrap {
+  position: relative;
+  min-height: 23rem;
+}
+
+/* Ring Mode */
+.ringScene {
+  position: relative;
+  width: 100%;
+  height: 23rem;
+  perspective: 1000px;
+  animation: fadeSlideIn 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ringCard {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.75rem;
+  height: 3.5rem;
+  margin-left: -1.375rem;
+  margin-top: -1.75rem;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
   background-color: var(--color-surface);
   overflow: hidden;
-  animation: panelSlideIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+  will-change: transform;
+  box-shadow: 0 6px 16px rgb(22 22 20 / 0.08);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
-@keyframes panelSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.ringCard:hover,
+.ringCardActive {
+  border-color: var(--color-accent);
+  box-shadow: 0 12px 26px rgb(22 22 20 / 0.16);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .itemBtn,
-  .panelCard {
-    transition: none;
-    animation: none;
-  }
-
-  .itemBtn:hover {
-    transform: none;
-  }
-}
-
-.mediaBox {
-  aspect-ratio: 4 / 3;
-  background-color: var(--color-surface-muted);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.mediaImg {
+.ringCardImg {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.panelBody {
-  padding: var(--space-6);
+.ringLabel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: var(--space-1);
+  transition: color 150ms ease;
+}
+
+.ringLabel:hover,
+.ringLabelActive {
+  color: var(--color-ink);
+}
+
+.ringCenter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(11rem, 48%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.ringCenterTitle {
+  font-size: 0.95rem;
+  line-height: 1.15;
+}
+
+.ringCenterImgWrap {
+  width: 6.75rem;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  background-color: var(--color-bg);
+  box-shadow: 0 8px 20px rgb(22 22 20 / 0.1);
+}
+
+.ringCenterMeta {
+  font-size: 0.6875rem;
+  color: var(--color-ink-muted);
+}
+
+/* Detail Split Mode */
+.detailSplit {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: center;
+  animation: fadeSlideIn 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.detailInfo {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  align-items: flex-start;
 }
 
-.panelSummary {
+.detailTitle {
+  font-size: var(--text-2xl);
+}
+
+.detailMedia {
+  width: 100%;
+  max-width: 24rem;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--color-bg);
+}
+
+.detailSummary {
   font-size: var(--text-sm);
   color: var(--color-ink-muted);
+  max-width: 46ch;
 }
 
 .deliverables {
@@ -148,24 +191,145 @@
   gap: var(--space-1);
 }
 
-.panelAction {
+.detailActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
   padding-top: var(--space-2);
 }
 
+.stackStage {
+  position: relative;
+  height: 15.5rem;
+  perspective: 1000px;
+}
+
+.stackCard {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9rem;
+  height: 11.75rem;
+  margin-left: -4.5rem;
+  margin-top: -5.875rem;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgb(22 22 20 / 0.12);
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms ease,
+    border-color 180ms ease;
+}
+
+.stackCard:hover {
+  border-color: var(--color-ink);
+}
+
+.arrowControls {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.arrowBtn {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.arrowBtn:hover {
+  border-color: var(--color-ink);
+  background-color: var(--color-surface);
+}
+
 @media (min-width: 768px) {
-  .grid {
-    grid-template-columns: 1fr 1.1fr;
+  .section {
+    padding-block: var(--space-16);
+  }
+
+  .stageWrap,
+  .ringScene {
+    min-height: 31rem;
+    height: 31rem;
+  }
+
+  .ringCard {
+    width: 4.5rem;
+    height: 5.75rem;
+    margin-left: -2.25rem;
+    margin-top: -2.875rem;
+    border-radius: 6px;
+  }
+
+  .ringLabel {
+    font-size: var(--text-xs);
+    padding: var(--space-1) var(--space-2);
+  }
+
+  .ringCenter {
+    width: min(21rem, 44%);
+    gap: var(--space-3);
+  }
+
+  .ringCenterTitle {
+    font-size: clamp(1.375rem, 2.5vw, 2rem);
+  }
+
+  .ringCenterImgWrap {
+    width: 11.5rem;
+  }
+
+  .ringCenterMeta {
+    font-size: var(--text-xs);
+  }
+
+  .detailSplit {
+    grid-template-columns: 1.05fr 0.95fr;
     gap: var(--space-8);
-    align-items: start;
+    min-height: 31rem;
   }
 
-  .mobilePanel {
-    display: none;
+  .stackStage {
+    height: 24rem;
   }
 
-  .desktopPanel {
-    display: block;
-    position: sticky;
-    top: var(--space-8);
+  .stackCard {
+    width: 13.5rem;
+    height: 17.5rem;
+    margin-left: -6.75rem;
+    margin-top: -8.75rem;
+  }
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ringScene,
+  .detailSplit,
+  .ringCard,
+  .stackCard {
+    animation: none;
+    transition: none;
   }
 }

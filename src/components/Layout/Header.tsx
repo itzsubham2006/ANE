@@ -3,8 +3,8 @@ import { Link, NavLink } from 'react-router-dom';
 import styles from './Header.module.css';
 
 const NAV_ITEMS = [
+  { to: '/', label: 'Home' },
   { to: '/services', label: 'Services' },
-  { to: '/request', label: 'Request a Service' },
 ] as const;
 
 export function Header() {
@@ -25,7 +25,7 @@ export function Header() {
 
         <nav className={styles.nav} aria-label="Primary navigation">
           {NAV_ITEMS.map((item) => (
-            <NavLink key={item.to} to={item.to} className={linkClass}>
+            <NavLink key={item.label} to={item.to} className={linkClass}>
               {item.label}
             </NavLink>
           ))}
@@ -63,7 +63,7 @@ export function Header() {
         <nav id="mobile-nav" className={styles.navOpen} aria-label="Mobile navigation">
           {NAV_ITEMS.map((item) => (
             <NavLink
-              key={item.to}
+              key={item.label}
               to={item.to}
               className={linkClass}
               onClick={() => setMenuOpen(false)}
