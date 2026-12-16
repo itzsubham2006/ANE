@@ -5,6 +5,7 @@ import styles from './Header.module.css';
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
   { to: '/services', label: 'Services' },
+  { to: '/contact', label: 'Contact' },
 ] as const;
 
 export function Header() {

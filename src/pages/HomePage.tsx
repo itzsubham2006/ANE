@@ -19,10 +19,8 @@ export function HomePage() {
       <MarqueeHero
         tagline="Anything and Everything — Built to Order"
         description="ANE delivers SEO, custom websites, business automation, and 3D printing tailored to what your project actually needs."
-        ctaText="Start a request"
-        ctaTo="/request"
-        secondaryText="Explore services"
-        secondaryTo="/services"
+        ctaText="Explore services"
+        ctaTo="/services"
         images={SHOWCASE_ITEMS}
       />
       <FeaturesPanel />

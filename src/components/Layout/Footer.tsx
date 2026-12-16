@@ -19,7 +19,7 @@ const FOOTER_GROUPS = [
     links: [
       { label: 'Home', to: '/' },
       { label: 'All Services', to: '/services' },
-      { label: 'Request a Service', to: '/request' },
+      { label: 'Contact', to: '/contact' },
     ],
   },
 ] as const;

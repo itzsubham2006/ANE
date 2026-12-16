@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
+import { AutomationShowcase } from '../components/AutomationShowcase/AutomationShowcase';
 import { Button } from '../components/Button/Button';
 import { StateBox } from '../components/StateBox/StateBox';
 import { CORE_SERVICES } from '../data/services';
@@ -40,7 +41,7 @@ export function ServiceDetailPage() {
           <p className={styles.idealFor}>
             <strong>Ideal for:</strong> {service.idealFor}
           </p>
-          <Button to={`/request?service=${service.id}`}>Request this service</Button>
+          <Button to="/contact">Contact us</Button>
         </div>
 
         <div className={styles.mediaBox}>
@@ -52,6 +53,8 @@ export function ServiceDetailPage() {
           />
         </div>
       </section>
+
+      {service.id === 'automation' && <AutomationShowcase />}
 
       <div className={styles.detailsGrid}>
         <section className={styles.panel} aria-labelledby="deliverables-heading">

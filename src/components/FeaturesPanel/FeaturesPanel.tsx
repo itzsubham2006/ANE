@@ -259,8 +259,8 @@ export function FeaturesPanel() {
                   ))}
                 </ul>
                 <div className={styles.detailActions}>
-                  <Button to={`/request?service=${activeService.id}`}>
-                    Request this service
+                  <Button to={`/services/${activeService.id}`}>
+                    View details
                   </Button>
                   <div className={styles.arrowControls}>
                     <button

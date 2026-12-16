@@ -1,0 +1,204 @@
+.wrap {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgb(22 22 20 / 0.045) 0 1px,
+    transparent 1px 10px
+  );
+}
+
+.head {
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.25rem var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  margin-bottom: var(--space-2);
+}
+
+.title {
+  font-size: var(--text-xl);
+}
+
+.muted {
+  color: var(--color-ink-muted);
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  perspective: 1000px;
+}
+
+.frame {
+  position: relative;
+}
+
+.corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--color-border);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+  transition: border-color 220ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tl { top: -5px; left: -5px; border-top-width: 1.5px; border-left-width: 1.5px; }
+.tr { top: -5px; right: -5px; border-top-width: 1.5px; border-right-width: 1.5px; }
+.bl { bottom: -5px; left: -5px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.br { bottom: -5px; right: -5px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+.frame:hover .corner { border-color: var(--color-accent); }
+.frame:hover .tl { transform: translate(-3px, -3px); }
+.frame:hover .tr { transform: translate(3px, -3px); }
+.frame:hover .bl { transform: translate(-3px, 3px); }
+.frame:hover .br { transform: translate(3px, 3px); }
+
+.card {
+  height: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 260ms ease;
+}
+
+.frame:hover .card {
+  border-color: var(--color-ink);
+  transform: translate3d(0, -3px, 8px) rotateX(1.5deg);
+  box-shadow: 0 12px 26px rgb(22 22 20 / 0.08);
+}
+
+.card h3 {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.card p {
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+
+.diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wideCopy {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.flow {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 1.4;
+  transition: stroke 200ms ease;
+}
+
+.flowOn {
+  stroke: var(--color-accent);
+}
+
+.dash {
+  stroke-dasharray: 3 4;
+  animation: dashMove 1.2s linear infinite;
+}
+
+.node {
+  fill: var(--color-surface);
+  stroke: var(--color-border);
+  transition: stroke 200ms ease;
+}
+
+.toolGroup {
+  cursor: pointer;
+  transition: transform 220ms ease;
+}
+
+.toolGroup:hover {
+  transform: translateY(-2px);
+}
+
+.toolActive .node {
+  stroke: var(--color-accent);
+}
+
+.chart {
+  cursor: crosshair;
+}
+
+.sheetNew {
+  animation: sheetIn 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes dashMove {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+    transform: translate(12px, -8px) rotate(3deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  .wideCopy {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .corner,
+  .card,
+  .toolGroup {
+    transition: none;
+  }
+
+  .frame:hover .card {
+    transform: none;
+  }
+
+  .dash,
+  .sheetNew {
+    animation: none;
+  }
+}

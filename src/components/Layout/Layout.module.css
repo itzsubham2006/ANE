@@ -6,11 +6,4 @@
 
 .main {
   flex: 1;
-  padding-block: var(--space-8);
-}
-
-@media (min-width: 768px) {
-  .main {
-    padding-block: var(--space-12);
-  }
 }

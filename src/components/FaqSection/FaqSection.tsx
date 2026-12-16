@@ -24,13 +24,13 @@ const FAQ_ITEMS: FaqItem[] = [
     id: '3d-printing',
     question: 'How does the 3D printing process work?',
     answer:
-      'Share your 3D model, dimensions, or concept through the request page. We confirm material, tolerances, and finish details before printing.',
+      'Reach out via our Contact page with your 3D model, dimensions, or concept. We confirm material, tolerances, and finish details before printing.',
   },
   {
     id: 'start-project',
-    question: 'How do I request a quote or get started?',
+    question: 'How do I get in touch or start a project?',
     answer:
-      'Use the Request a Service page to select your service and describe your goals. It prepares a structured project brief you can send directly by email.',
+      'Visit the Contact page for direct contact details and links, or explore individual services to see what is included.',
   },
   {
     id: 'automation-tools',

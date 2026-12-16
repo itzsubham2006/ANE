@@ -2,45 +2,42 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/Button/Button';
 import { HaloReel, type HaloReelItem } from '../components/HaloReel/HaloReel';
-import { StateBox } from '../components/StateBox/StateBox';
 import { CORE_SERVICES, type ServiceCategory } from '../data/services';
 import styles from './ServicesPage.module.css';
 
 type FilterValue = 'All' | ServiceCategory;
 const FILTERS: FilterValue[] = ['All', 'Digital', 'Automation', '3D & Craft'];
 
+const ALL_REEL_ENTRIES = CORE_SERVICES.flatMap((service) =>
+  service.gallery.map((src) => ({ service, src })),
+);
+
+const REEL_ITEMS: HaloReelItem[] = ALL_REEL_ENTRIES.map(({ service, src }) => ({
+  id: service.id,
+  src,
+  alt: service.title,
+  title: service.title,
+  subtitle: service.category,
+}));
+
 export function ServicesPage() {
   const navigate = useNavigate();
   const [selected, setSelected] = useState<FilterValue>('All');
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const filtered =
+  const targetIndex =
     selected === 'All'
-      ? CORE_SERVICES
-      : CORE_SERVICES.filter((service) => service.category === selected);
+      ? null
+      : ALL_REEL_ENTRIES.findIndex(({ service }) => service.category === selected);
 
-  const reelItems: HaloReelItem[] = filtered.map((service) => ({
-    id: service.id,
-    src: service.image,
-    alt: service.title,
-    title: service.title,
-    subtitle: service.category,
-  }));
-
-  const activeService = filtered[activeIndex] ?? filtered[0];
-
-  const handleFilter = (category: FilterValue) => {
-    setSelected(category);
-    setActiveIndex(0);
-  };
+  const activeService = ALL_REEL_ENTRIES[activeIndex]?.service ?? CORE_SERVICES[0];
 
   return (
-    <div className="container">
+    <div className={`container ${styles.page}`}>
       <div className={styles.header}>
         <h1 className={styles.title}>Services</h1>
         <p className={styles.lead}>
-          Drag or click any service card on the reel to inspect full deliverables and request a
-          quote.
+          Drag or click any service card on the reel to inspect full deliverables and details.
         </p>
       </div>
 
@@ -52,7 +49,7 @@ export function ServicesPage() {
               key={category}
               type="button"
               aria-pressed={isActive}
-              onClick={() => handleFilter(category)}
+              onClick={() => setSelected(category)}
               className={[styles.filterBtn, isActive ? styles.filterBtnActive : '']
                 .filter(Boolean)
                 .join(' ')}
@@ -63,35 +60,30 @@ export function ServicesPage() {
         })}
       </div>
 
-      {filtered.length === 0 ? (
-        <StateBox
-          kind="empty"
-          title="No services match this filter"
-          message="Try another category or reset to view all services."
-          action={<Button onClick={() => handleFilter('All')}>Show all services</Button>}
-        />
-      ) : (
-        <HaloReel
-          key={selected}
-          items={reelItems}
-          ariaLabel="ANE services reel"
-          onActiveChange={setActiveIndex}
-          onSelectItem={(item) => navigate(`/services/${item.id}`)}
-          centerLabel={
-            activeService && (
-              <div className={styles.centerInfo}>
-                <span className={styles.centerMeta}>
-                  {activeService.index} &mdash; {activeService.category}
-                </span>
-                <h2 className={styles.centerTitle}>{activeService.title}</h2>
-                <p className={styles.centerSummary}>{activeService.summary}</p>
-                <Button to={`/services/${activeService.id}`}>View details</Button>
-                <span className={styles.centerHint}>Drag reel or click a card</span>
-              </div>
-            )
-          }
-        />
-      )}
+      <HaloReel
+        items={REEL_ITEMS}
+        autoPlay={selected === 'All'}
+        targetIndex={targetIndex}
+        highlightedCategory={selected === 'All' ? null : selected}
+        ariaLabel="ANE services reel"
+        onActiveChange={setActiveIndex}
+        onSelectItem={(item) => navigate(`/services/${item.id}`)}
+        centerLabel={
+          activeService && (
+            <div className={styles.centerInfo}>
+              <span className={styles.centerMeta}>
+                {activeService.index} &mdash; {activeService.category}
+              </span>
+              <h2 className={styles.centerTitle}>{activeService.title}</h2>
+              <p className={styles.centerSummary}>{activeService.summary}</p>
+              <Button to={`/services/${activeService.id}`}>View details</Button>
+              <span className={styles.centerHint}>
+                {selected === 'All' ? 'Drag reel or click a card' : 'Click a highlighted card'}
+              </span>
+            </div>
+          )
+        }
+      />
     </div>
   );
 }
