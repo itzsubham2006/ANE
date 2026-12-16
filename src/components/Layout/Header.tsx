@@ -5,7 +5,6 @@ import styles from './Header.module.css';
 const NAV_ITEMS = [
   { to: '/services', label: 'Services' },
   { to: '/request', label: 'Request a Service' },
-  { to: '/portal', label: 'Client Portal' },
 ] as const;
 
 export function Header() {

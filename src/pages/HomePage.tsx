@@ -1,7 +1,6 @@
+import { FaqSection } from '../components/FaqSection/FaqSection';
+import { FeaturesPanel } from '../components/FeaturesPanel/FeaturesPanel';
 import { MarqueeHero, type ShowcaseImage } from '../components/MarqueeHero/MarqueeHero';
-import { ServiceCard } from '../components/ServiceCard/ServiceCard';
-import { CORE_SERVICES } from '../data/services';
-import styles from './HomePage.module.css';
 
 const SHOWCASE_ITEMS: ShowcaseImage[] = [
   { src: '/showcase/seo.svg', alt: 'Search Engine Optimization service card' },
@@ -33,23 +32,8 @@ export function HomePage() {
         secondaryTo="/services"
         images={SHOWCASE_ITEMS}
       />
-
-      <section className={`container ${styles.section}`} aria-labelledby="services-heading">
-        <div className={styles.sectionHead}>
-          <h2 id="services-heading" className={styles.sectionTitle}>
-            What we deliver
-          </h2>
-          <p className={styles.sectionLead}>
-            Choose a single service or combine multiple capabilities under one roof.
-          </p>
-        </div>
-
-        <div className={styles.grid}>
-          {CORE_SERVICES.map((service) => (
-            <ServiceCard key={service.id} service={service} />
-          ))}
-        </div>
-      </section>
+      <FeaturesPanel />
+      <FaqSection />
     </>
   );
 }

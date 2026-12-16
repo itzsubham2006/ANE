@@ -3,7 +3,6 @@ import { useSearchParams } from 'react-router-dom';
 import { Button } from '../components/Button/Button';
 import { StateBox } from '../components/StateBox/StateBox';
 import { CORE_SERVICES } from '../data/services';
-import { isSupabaseConfigured } from '../lib/supabase';
 import styles from './RequestPage.module.css';
 
 export function RequestPage() {
@@ -16,10 +15,19 @@ export function RequestPage() {
   const [details, setDetails] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
+  const serviceTitle =
+    CORE_SERVICES.find((s) => s.id === serviceId)?.title ?? 'Other / Multiple services';
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitted(true);
   }
+
+  const mailtoHref = `mailto:?subject=${encodeURIComponent(
+    `ANE Service Inquiry: ${serviceTitle}`,
+  )}&body=${encodeURIComponent(
+    `Name: ${name}\nEmail: ${email}\nService: ${serviceTitle}\n\nDetails:\n${details}`,
+  )}`;
 
   return (
     <div className="container">
@@ -32,23 +40,22 @@ export function RequestPage() {
           </p>
         </div>
 
-        {!isSupabaseConfigured && (
-          <div className={styles.notice}>
-            <StateBox
-              kind="empty"
-              title="Database connection pending"
-              message="Supabase environment variables are not configured yet. Form submission will be connected to the database in the next phase."
-            />
-          </div>
-        )}
-
         {submitted ? (
           <div className={styles.notice}>
             <StateBox
               kind="empty"
-              title="Draft request captured locally"
-              message={`Thanks${name ? `, ${name}` : ''}. Once Supabase is connected, requests will be saved directly to your project queue.`}
-              action={<Button onClick={() => setSubmitted(false)}>Edit request</Button>}
+              title="Inquiry ready to send"
+              message={`Thanks, ${name}. Open your email client with your pre-filled brief for ${serviceTitle}, or edit your details below.`}
+              action={
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+                  <a href={mailtoHref} style={{ textDecoration: 'none' }}>
+                    <Button type="button">Open in email app</Button>
+                  </a>
+                  <Button variant="secondary" onClick={() => setSubmitted(false)}>
+                    Edit details
+                  </Button>
+                </div>
+              }
             />
           </div>
         ) : (
@@ -115,7 +122,7 @@ export function RequestPage() {
             </div>
 
             <div>
-              <Button type="submit">Preview request</Button>
+              <Button type="submit">Prepare inquiry</Button>
             </div>
           </form>
         )}

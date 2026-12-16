@@ -18,7 +18,6 @@ export function Footer() {
           <nav className={styles.links} aria-label="Footer navigation">
             <Link to="/services">Services</Link>
             <Link to="/request">Request a Service</Link>
-            <Link to="/portal">Client Portal</Link>
           </nav>
           <p className={styles.copy}>
             &copy; {CURRENT_YEAR} ANE. All rights reserved.
