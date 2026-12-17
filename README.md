@@ -1,32 +1,34 @@
-# React + TypeScript + Vite
+# ANE — Anything and Everything
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Static company website for **ANE**, showcasing services in **Search Engine Optimization (SEO)**, **Custom Website Development**, **Business Automation**, and **3D Printing**.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 19** + **TypeScript** (`strict: true`)
+- **Vite** + **React Router**
+- **CSS Modules** with design tokens (`src/styles/tokens.css`, `src/styles/global.css`)
+- **Canvas 2D & SVG** for interactive animations with zero third-party animation dependencies
 
-## React Compiler
+## Routes
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `/` — Landing page with interactive Canvas 2D `ParticleText` hero (`ANE`), 3D rotating `FeaturesPanel` service ring, and sliding `FaqSection`
+- `/services` — Continuous `HaloReel` service showcase with category filtering (`All`, `Digital`, `Automation`, `3D & Craft`)
+- `/services/:serviceId` — Detailed breakdown of deliverables and process for each service (including the live `AutomationShowcase` on `/services/automation`)
+- `/contact` — Direct static contact details
 
-## Expanding the Oxlint configuration
+## Scripts
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install      # Install dependencies
+npm run dev      # Start local dev server
+npm run build    # Type-check (tsc -b) and build production bundle (dist/)
+npm run lint     # Run oxlint
+npm run preview  # Preview production build locally
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Deployment (Vercel)
+
+Configured with `vercel.json` SPA rewrites (`/(.*) -> /index.html`) so client-side routes resolve cleanly on refresh.
+
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
