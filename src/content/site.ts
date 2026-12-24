@@ -1,8 +1,3 @@
-export interface NavDropdownGroup {
-  heading: string;
-  links: readonly { label: string; href: string }[];
-}
-
 export interface ContactLink {
   label: string;
   value: string;
@@ -17,7 +12,12 @@ export const SITE = {
   title: 'ANE — Anything and Everything | Studio in Kokrajhar, Assam',
   description:
     'Websites, SEO, web apps, automation, brand design, 3D printing, and AI tools built under one studio in Kokrajhar (783370), Assam, near Central Institute of Technology.',
-  statusBadge: 'Kokrajhar · 783370 · Assam',
+  announcement: 'ANE Studio · Kokrajhar (783370), Assam — 7 services under one roof',
+  promptLines: [
+    'Build me a fast website for my shop.',
+    'Help my business show up on Google.',
+    '3D print a prototype of my idea.',
+  ] as readonly string[],
   location: {
     city: 'Kokrajhar',
     postalCode: '783370',
@@ -55,41 +55,17 @@ export const SITE = {
       'Reach the studio in Kokrajhar (783370), Assam, near Central Institute of Technology using the email, phone number, or links below.',
   },
   nav: {
-    servicesGroups: [
-      {
-        heading: 'Web & Systems',
-        links: [
-          { label: 'Websites', href: '/services/websites' },
-          { label: 'SEO', href: '/services/seo' },
-          { label: 'Web applications', href: '/services/web-apps' },
-          { label: 'Automation', href: '/services/automation' },
-        ],
-      },
-      {
-        heading: 'Design, Print & AI',
-        links: [
-          { label: 'Logo & poster design', href: '/services/logo-poster-design' },
-          { label: '3D printing', href: '/services/3d-printing' },
-          { label: 'AI tools', href: '/services/ai-tools' },
-        ],
-      },
-    ] as readonly NavDropdownGroup[],
-    servicesFooterLink: { label: 'All services →', href: '/services' },
     links: [
-      { label: 'Work', href: '/work' },
-      { label: 'Process', href: '/#process' },
-      { label: 'Studio', href: '/#studio' },
-      { label: 'FAQ', href: '/#faq' },
+      { label: 'Services', href: '/#services' },
+      { label: 'Work', href: '/#work' },
+      { label: 'Reviews', href: '/#reviews' },
     ],
-    ctaLabel: 'Book a call',
+    ctaLabel: 'Start a project',
   },
   hero: {
-    headlineLead: 'Anything & Everything,',
-    headlineAccent: 'Built',
     paragraph:
       'Websites, SEO, web apps, automation, brand design, 3D printing, and AI tools under one studio',
     primaryCta: 'Talk to ANE',
-    secondaryCta: { label: 'See the work', href: '/work' },
     originLine: 'Website from Kokrajhar(783370) Assam',
   },
   stripItems: [
@@ -115,6 +91,58 @@ export const SITE = {
         'Combine web, search, brand design, 3D printing, or automation into one practical scope.',
       meta: 'Talk to ANE',
     },
+    extraCostNote:
+      'Note: For web applications, domain, hosting, and ongoing maintenance cost extra. USD equivalents are approximate at ₹92.87 = $1 USD.',
+    pricingHeading: 'Indicative pricing',
+    pricingItems: [
+      {
+        index: '01',
+        service: 'Monthly handling of web application',
+        inr: '₹500 / month',
+        usd: '~$5 / month',
+        note: 'Ongoing handling',
+      },
+      {
+        index: '02',
+        service: 'Static website',
+        inr: '₹5,000–₹10,000',
+        usd: '~$54–$108',
+        note: 'As per requirements',
+      },
+      {
+        index: '03',
+        service: 'SEO (Search Engine Optimization) + social media handling (3 months)',
+        inr: '₹5,000+',
+        usd: '~$54+',
+        note: '3-month package',
+      },
+      {
+        index: '04',
+        service: 'Web application',
+        inr: '₹12,000–₹18,000',
+        usd: '~$129–$194',
+        note: 'As per requirements',
+      },
+      {
+        index: '05',
+        service: 'AI automation',
+        inr: '₹40,000–₹1,00,000',
+        usd: '~$431–$1,077',
+        note: 'Scope-dependent range',
+      },
+      {
+        index: '06',
+        service: 'Posters / Logo',
+        inr: '₹3,000–₹15,000',
+        usd: '~$32–$162',
+        note: 'Print & brand design',
+      },
+    ],
+  },
+  reviewsSection: {
+    eyebrow: 'Reviews',
+    headingLead: 'Client reviews.',
+    emptyMessage: 'Reviews will appear here',
   },
   processSection: {
     eyebrow: 'How we work',
@@ -226,7 +254,6 @@ export const SITE = {
     ],
   },
   footer: {
-    summary: 'Websites, SEO, web apps, automation, brand design, 3D printing, and AI tools.',
     exploreLinks: [
       { label: 'Home', href: '/' },
       { label: 'Services', href: '/services' },
@@ -236,36 +263,6 @@ export const SITE = {
       { label: 'FAQ', href: '/#faq' },
       { label: 'Contact', href: '/contact' },
     ],
-    servicesHeading: 'Disciplines',
-    serviceGroups: [
-      {
-        title: 'Web',
-        links: [
-          { label: 'Websites', href: '/services/websites' },
-          { label: 'SEO', href: '/services/seo' },
-        ],
-      },
-      {
-        title: 'Applications',
-        links: [{ label: 'Web applications', href: '/services/web-apps' }],
-      },
-      {
-        title: 'Automation',
-        links: [{ label: 'Workflow automation', href: '/services/automation' }],
-      },
-      {
-        title: 'Design & Print',
-        links: [
-          { label: 'Logo & poster design', href: '/services/logo-poster-design' },
-          { label: '3D printing', href: '/services/3d-printing' },
-        ],
-      },
-      {
-        title: 'AI',
-        links: [{ label: 'AI tools', href: '/services/ai-tools' }],
-      },
-    ],
-    allServicesLabel: 'All services →',
     copyrightHolder: 'ANE (Anything and Everything)',
   },
 } as const;

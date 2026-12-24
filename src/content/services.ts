@@ -15,6 +15,9 @@ export interface ServiceItem {
   summary: string;
   meta: string;
   badge: string;
+  priceInr: string;
+  priceUsd?: string;
+  priceNote?: string;
   tone: 'primary' | 'secondary';
   images: readonly ServiceImage[];
   deliverables: readonly string[];
@@ -32,17 +35,20 @@ export const SERVICES: readonly ServiceItem[] = [
       'Fast static and marketing websites structured around clean typography, semantic HTML, and responsive grids.',
     meta: 'Static & fast',
     badge: 'Performance',
+    priceInr: '₹5,000–₹10,000',
+    priceUsd: '~$54–$108 USD',
+    priceNote: 'As per requirements',
     tone: 'primary',
     images: [
       {
         imageBase: '/images/work-websites',
-        alt: 'Laptop on a studio desk showing a responsive web design layout',
+        alt: 'Browser mockup showing a modern visual web design canvas on a blue-to-pink gradient backdrop',
         width: 800,
         height: 500,
       },
       {
-        imageBase: '/images/work-webapps',
-        alt: 'WEB typography artwork composed of HTML, CSS, JavaScript, and responsive design terms',
+        imageBase: '/images/service-websites-2',
+        alt: 'Browser mockup showing a collaborative interface design layout on a blue-to-pink gradient backdrop',
         width: 800,
         height: 500,
       },
@@ -68,11 +74,20 @@ export const SERVICES: readonly ServiceItem[] = [
       'Technical structure, crawlability, metadata, structured data, and speed tuning built for search engines and AI answers.',
     meta: 'Technical & local',
     badge: 'Search',
+    priceInr: '₹5,000+',
+    priceUsd: '~$54+ USD',
+    priceNote: 'SEO + social media handling (3 months)',
     tone: 'secondary',
     images: [
       {
         imageBase: '/images/work-seo',
-        alt: 'Three white letter tiles spelling SEO arranged on a dark wooden surface',
+        alt: 'Google PageSpeed Insights report showing a score of 99 and passing Core Web Vitals',
+        width: 800,
+        height: 500,
+      },
+      {
+        imageBase: '/images/service-seo-search',
+        alt: 'Laptop displaying Google search autocomplete suggestions for a business query',
         width: 800,
         height: 500,
       },
@@ -95,9 +110,12 @@ export const SERVICES: readonly ServiceItem[] = [
     shortTitle: 'Web Apps',
     category: 'Software & Systems',
     summary:
-      'Focused browser tools and web applications built with strict TypeScript, clear state management, and lean bundles.',
+      'Focused browser tools and web applications built with strict TypeScript. Domain, hosting, and maintenance cost extra.',
     meta: 'Custom build',
     badge: 'Engineering',
+    priceInr: '₹12,000–₹18,000',
+    priceUsd: '~$129–$194 USD',
+    priceNote: 'As per requirements · Monthly handling ₹500 (~$5 USD)',
     tone: 'primary',
     images: [
       {
@@ -128,6 +146,9 @@ export const SERVICES: readonly ServiceItem[] = [
       'Practical workflow automations connecting spreadsheets, webhooks, alerts, and repetitive operational steps.',
     meta: 'Workflow ops',
     badge: 'Systems',
+    priceInr: '₹40,000–₹1,00,000',
+    priceUsd: '~$431–$1,077 USD',
+    priceNote: 'AI automation range',
     tone: 'secondary',
     images: [
       {
@@ -158,6 +179,9 @@ export const SERVICES: readonly ServiceItem[] = [
       'Geometric brand marks, identity systems, and print-ready posters crafted with disciplined grids and sharp hierarchy.',
     meta: 'Brand & print',
     badge: 'Identity',
+    priceInr: '₹3,000–₹15,000',
+    priceUsd: '~$32–$162 USD',
+    priceNote: 'Posters & logo design',
     tone: 'primary',
     images: [
       {
@@ -194,6 +218,8 @@ export const SERVICES: readonly ServiceItem[] = [
       'Custom 3D printed prototypes, enclosures, brackets, and small-batch physical parts fabricated to exact dimensions.',
     meta: 'Rapid fabrication',
     badge: 'Hardware',
+    priceInr: 'Custom quote',
+    priceUsd: 'By size & material',
     tone: 'secondary',
     images: [
       {
@@ -230,6 +256,8 @@ export const SERVICES: readonly ServiceItem[] = [
       'Lightweight AI utilities, structured prompt workflows, and practical assistants tailored to everyday studio and business tasks.',
     meta: 'Applied AI',
     badge: 'Tooling',
+    priceInr: 'Custom quote',
+    priceUsd: 'Scoped with AI automation',
     tone: 'primary',
     images: [
       {

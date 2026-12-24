@@ -21,7 +21,7 @@ import { WORK_ITEMS } from '../content/work';
     <div class="work-grid">
       {WORK_ITEMS.map((item) => (
         <a href={`/services/${item.serviceSlug}`} class="work-card">
-          <div class="work-frame">
+          <div class="work-frame brackets">
             <picture>
               <source srcset={`${item.imageBase}.avif`} type="image/avif" />
               <img

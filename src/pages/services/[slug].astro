@@ -36,6 +36,20 @@ const others = SERVICES.filter((item) => item.slug !== service.slug);
     <h1 class="h-hero detail-title">{service.title}</h1>
     <p class="lead detail-lead">{service.summary}</p>
 
+    <div class="detail-price brackets">
+      <div class="detail-price__row">
+        <span class="mono-meta detail-price__label">Pricing</span>
+        <span class="detail-price__inr">{service.priceInr}</span>
+        {service.priceUsd && <span class="mono-meta detail-price__usd">{service.priceUsd}</span>}
+      </div>
+      {service.priceNote && <p class="mono-meta detail-price__note">{service.priceNote}</p>}
+    </div>
+
+    {service.slug === 'web-apps' && (
+      <p class="mono-meta detail-note">
+        Domain, hosting, and ongoing maintenance cost extra for web applications.
+      </p>
+    )}
     <div class="detail-actions">
       <a href="/contact" class="btn btn--primary btn--md" data-open-contact>
         {SITE.hero.primaryCta}
@@ -149,6 +163,48 @@ const others = SERVICES.filter((item) => item.slug !== service.slug);
     max-width: 672px;
   }
 
+  .detail-price {
+    margin-top: var(--s-6);
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--s-1);
+    padding: var(--s-3) var(--s-5);
+    border: 1px solid var(--grid);
+    background-color: var(--paper);
+  }
+
+  .detail-price__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s-2) var(--s-4);
+  }
+
+  .detail-price__label {
+    color: var(--ink-72);
+  }
+
+  .detail-price__inr {
+    font-family: var(--font-sans);
+    font-size: 20px;
+    line-height: 26px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .detail-price__usd {
+    color: var(--ink-dim);
+  }
+
+  .detail-price__note {
+    color: var(--ink-72);
+  }
+
+  .detail-note {
+    margin-top: var(--s-4);
+    color: var(--ink-body);
+  }
+
   .detail-actions {
     margin-top: var(--s-10);
     display: flex;
@@ -176,8 +232,8 @@ const others = SERVICES.filter((item) => item.slug !== service.slug);
 
   .detail-frame {
     overflow: hidden;
-    border: 1px solid var(--line);
-    background-color: var(--white);
+    border: 1px solid var(--grid);
+    background-color: var(--paper);
   }
 
   .detail-img {

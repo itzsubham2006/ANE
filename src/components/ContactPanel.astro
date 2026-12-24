@@ -74,14 +74,14 @@ import { SITE } from '../content/site';
     width: min(calc(100vw - 32px), 480px);
     margin: auto;
     padding: 0;
-    border: 2px solid var(--ink-900);
-    border-radius: var(--radius);
-    background-color: var(--white);
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background-color: var(--paper);
     color: var(--ink);
   }
 
   .contact-dialog::backdrop {
-    background-color: color-mix(in srgb, var(--ink-900) 48%, transparent);
+    background-color: rgba(20, 20, 20, 0.5);
   }
 
   .contact-dialog__inner {

@@ -1,157 +1,105 @@
 ---
 import { SITE } from '../content/site';
-import BrandMark from './BrandMark.astro';
 ---
 
 <header class="site-header">
-  <!-- Utility bar: direct contact line, hairline bottom divider -->
-  <div class="utility-bar">
-    <div class="container">
-      <ul class="utility-list">
-        <li>
-          <a href={SITE.contact.phoneHref} class="utility-link">
-            {SITE.contact.phoneDisplay}
-          </a>
-        </li>
-        <li class="utility-sep" aria-hidden="true">·</li>
-        <li class="utility-email">
-          <a href={SITE.contact.emailHref} class="utility-link">
-            {SITE.contact.emailDisplay}
-          </a>
-        </li>
-      </ul>
+  <!-- 30px mono announcement bar with close button -->
+  <div id="topAnnouncement" class="announce-bar">
+    <div class="announce-inner">
+      <p class="announce-text">{SITE.announcement}</p>
+      <button
+        id="announceClose"
+        type="button"
+        class="announce-close"
+        aria-label="Close announcement"
+      >
+        ×
+      </button>
     </div>
   </div>
 
-  <!-- Main navigation bar: 2-col mobile, 5-col desktop matching reference -->
-  <div class="nav-band">
-    <div class="container">
-      <div class="nav-grid">
-        <a href="/" class="nav-brand" aria-label={`${SITE.name} — ${SITE.fullName}`}>
-          <BrandMark />
+  <!-- 52px solid paper navigation bar -->
+  <div class="nav-bar">
+    <div class="nav-inner">
+      <a href="/" class="nav-brand" aria-label={`${SITE.name} — ${SITE.fullName}`}>
+        <span class="brand-square" aria-hidden="true">
+          <picture class="brand-pic">
+            <source srcset="/brand/ane-symbol.avif" type="image/avif" />
+            <img
+              src="/brand/ane-symbol.webp"
+              alt=""
+              width="20"
+              height="15"
+              decoding="async"
+              class="brand-img"
+            />
+          </picture>
+        </span>
+        <span class="brand-word">{SITE.name}</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main">
+        {SITE.nav.links.map((link) => (
+          <a href={link.href} class="nav-link">
+            {link.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/contact" class="nav-cta" data-open-contact>
+          {SITE.nav.ctaLabel}
         </a>
-
-        <nav class="nav-desktop" aria-label="Main">
-          <div class="dropdown" data-dropdown>
-            <button
-              type="button"
-              class="nav-link nav-trigger"
-              aria-expanded="false"
-              aria-haspopup="true"
-              aria-controls="nav-services"
-              data-dropdown-trigger
-            >
-              Services
-              <svg class="nav-chevron" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true">
-                <path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" />
-              </svg>
-            </button>
-
-            <div id="nav-services" class="dropdown-panel hidden" data-dropdown-panel>
-              <div class="dropdown-card">
-                <div class="dropdown-cols">
-                  {SITE.nav.servicesGroups.map((group) => (
-                    <div class="dropdown-col">
-                      <p class="mono-meta">{group.heading}</p>
-                      <ul class="dropdown-list">
-                        {group.links.map((link) => (
-                          <li>
-                            <a href={link.href} class="dropdown-link">
-                              {link.label}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-                <div class="dropdown-foot">
-                  <a href={SITE.nav.servicesFooterLink.href} class="dropdown-all">
-                    {SITE.nav.servicesFooterLink.label}
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {SITE.nav.links.map((link) => (
-            <a href={link.href} class="nav-link">
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        <div class="nav-actions">
-          <div class="nav-cta-desktop">
-            <a href="/contact" class="btn btn--primary btn--sm" data-open-contact>
-              {SITE.nav.ctaLabel}
-            </a>
-          </div>
-          <button
-            id="navToggle"
-            type="button"
-            class="nav-toggle"
-            aria-expanded="false"
-            aria-controls="mobileMenu"
-          >
-            Menu
-          </button>
-        </div>
+        <button
+          id="navToggle"
+          type="button"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          Menu
+        </button>
       </div>
     </div>
   </div>
 </header>
 
-<!-- Mobile full-viewport menu overlay -->
+<!-- Mobile menu overlay -->
 <div id="mobileMenu" class="mobile-menu hidden" aria-hidden="true">
-  <div class="mobile-menu__panel">
+  <div class="mobile-menu__panel brackets">
     <div class="mobile-menu__top">
-      <a href="/" aria-label={`${SITE.name} — ${SITE.fullName}`} data-close-nav>
-        <BrandMark compact />
+      <a href="/" class="nav-brand" aria-label={`${SITE.name} — ${SITE.fullName}`} data-close-nav>
+        <span class="brand-square" aria-hidden="true">
+          <picture class="brand-pic">
+            <source srcset="/brand/ane-symbol.avif" type="image/avif" />
+            <img
+              src="/brand/ane-symbol.webp"
+              alt=""
+              width="20"
+              height="15"
+              decoding="async"
+              class="brand-img"
+            />
+          </picture>
+        </span>
+        <span class="brand-word">{SITE.name}</span>
       </a>
-      <button type="button" class="nav-toggle" data-close-nav>
-        Close
-      </button>
+      <button type="button" class="nav-toggle" data-close-nav>Close</button>
     </div>
 
     <nav class="mobile-menu__nav" aria-label="Mobile">
-      <details class="mobile-group">
-        <summary class="mobile-summary">
-          <span>Services</span>
-          <svg class="nav-chevron" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true">
-            <path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" />
-          </svg>
-        </summary>
-        <div class="mobile-sub">
-          {SITE.nav.servicesGroups.map((group) => (
-            <div>
-              <p class="mobile-sub__heading">{group.heading}</p>
-              <ul class="mobile-sub__list">
-                {group.links.map((link) => (
-                  <li>
-                    <a href={link.href} class="mobile-sub__link" data-close-nav>
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          <a href={SITE.nav.servicesFooterLink.href} class="mobile-sub__all" data-close-nav>
-            {SITE.nav.servicesFooterLink.label}
-          </a>
-        </div>
-      </details>
-
       {SITE.nav.links.map((link) => (
         <a href={link.href} class="mobile-link" data-close-nav>
           {link.label}
         </a>
       ))}
+      <a href="/services" class="mobile-link" data-close-nav>All services</a>
+      <a href="/work" class="mobile-link" data-close-nav>All work</a>
+      <a href="/contact" class="mobile-link" data-close-nav>Contact</a>
     </nav>
 
     <div class="mobile-menu__cta">
-      <a href="/contact" class="btn btn--primary btn--xs" data-open-contact data-close-nav>
+      <a href="/contact" class="nav-cta" data-open-contact data-close-nav>
         {SITE.nav.ctaLabel}
       </a>
     </div>
@@ -160,239 +108,267 @@ import BrandMark from './BrandMark.astro';
 
 <style>
   .site-header {
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: 40;
+    background-color: var(--paper);
   }
 
-  .utility-bar {
-    border-bottom: 1px solid var(--line);
+  /* 30px top announcement bar */
+  .announce-bar {
+    height: 30px;
+    border-bottom: 1px solid var(--grid);
+    background-color: var(--paper);
+    overflow: hidden;
   }
 
-  .utility-list {
+  .announce-inner {
+    height: 100%;
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--s-4);
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: var(--s-1) var(--s-4);
-    padding-block: var(--s-2);
-    font-family: var(--font-mono);
-    font-size: 10px;
-    line-height: 16px;
-    text-transform: uppercase;
-    letter-spacing: 0.025em;
-    color: var(--ink-72);
+    justify-content: space-between;
+    gap: var(--s-3);
   }
 
-  .utility-link:hover {
-    color: var(--ink-900);
-  }
-
-  .utility-sep,
-  .utility-email {
-    display: none;
-  }
-
-  .utility-sep {
-    color: var(--line-strong);
-  }
-
-  @media (min-width: 768px) {
-    .utility-sep,
-    .utility-email {
-      display: inline-block;
+  @media (min-width: 640px) {
+    .announce-inner {
+      padding-inline: var(--s-8);
     }
   }
 
-  .nav-band {
-    position: relative;
+  .announce-text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-inline: auto;
   }
 
-  .nav-grid {
+  .announce-close {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 16px;
+    line-height: 1;
+    color: var(--ink-dim);
+  }
+
+  .announce-close:hover {
+    color: var(--ink);
+  }
+
+  /* 52px main nav bar */
+  .nav-bar {
+    height: 52px;
+    background-color: var(--paper);
+    border-bottom: 1px solid var(--grid);
+  }
+
+  .nav-inner {
+    height: 100%;
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--s-4);
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr auto;
     align-items: center;
     gap: var(--s-4);
-    padding-block: var(--s-3);
   }
 
-  @media (min-width: 1024px) {
-    .nav-grid {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+  @media (min-width: 640px) {
+    .nav-inner {
+      padding-inline: var(--s-8);
+    }
+  }
+
+  @media (min-width: 901px) {
+    .nav-inner {
+      grid-template-columns: 1fr auto 1fr;
     }
   }
 
   .nav-brand {
     display: inline-flex;
     align-items: center;
+    gap: var(--s-2);
     justify-self: start;
   }
 
-  .nav-desktop {
-    display: none;
+  .brand-square {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--s-5);
-    color: var(--ink);
+    width: 30px;
+    height: 30px;
+    padding: 3px;
+    border: 2px solid transparent;
+    background:
+      linear-gradient(var(--paper), var(--paper)) padding-box,
+      var(--brand) border-box;
+    flex-shrink: 0;
   }
 
-  @media (min-width: 1024px) {
-    .nav-desktop {
+  .brand-pic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .brand-img {
+    width: 20px;
+    height: 15px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .brand-word {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .nav-links {
+    display: none;
+    align-items: center;
+    gap: var(--s-8);
+    justify-self: center;
+  }
+
+  @media (min-width: 901px) {
+    .nav-links {
       display: flex;
-      grid-column: span 3 / span 3;
     }
   }
 
   .nav-link {
-    font-size: 14px;
-    line-height: 20px;
-    color: var(--ink-900);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink);
   }
 
   .nav-link:hover {
-    color: var(--ink-800);
-  }
-
-  .nav-trigger {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--s-1);
-  }
-
-  .nav-chevron {
-    width: 12px;
-    height: 12px;
-    flex-shrink: 0;
-    opacity: 0.72;
-    transition: transform var(--dur-base) var(--ease-out);
-  }
-
-  .nav-trigger[aria-expanded='true'] .nav-chevron,
-  .mobile-group[open] .nav-chevron {
-    transform: rotate(180deg);
-  }
-
-  .dropdown {
-    position: relative;
-  }
-
-  .dropdown-panel {
-    position: absolute;
-    left: 50%;
-    top: 100%;
-    transform: translateX(-50%);
-    padding-top: var(--s-3);
-    z-index: 50;
-  }
-
-  .dropdown-card {
-    width: max-content;
-    max-width: min(90vw, 44rem);
-    background-color: var(--white);
-    border: 2px solid var(--line-strong);
-    padding: var(--s-5);
-  }
-
-  .dropdown-cols {
-    display: flex;
-    gap: var(--s-8);
-  }
-
-  .dropdown-col {
-    min-width: 160px;
-  }
-
-  .dropdown-list {
-    margin-top: var(--s-3);
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-2);
-  }
-
-  .dropdown-link {
-    display: block;
-    font-size: 14px;
-    line-height: 20px;
-    color: var(--ink-80);
-  }
-
-  .dropdown-link:hover {
-    color: var(--ink-900);
-  }
-
-  .dropdown-foot {
-    margin-top: var(--s-5);
-    padding-top: var(--s-4);
-    border-top: 1px solid var(--line);
-  }
-
-  .dropdown-all {
-    font-size: 14px;
-    color: var(--ink-72);
-  }
-
-  .dropdown-all:hover {
-    color: var(--ink-900);
+    color: var(--ink-dim);
   }
 
   .nav-actions {
     display: flex;
     align-items: center;
-    gap: var(--s-2);
+    gap: var(--s-3);
     justify-self: end;
   }
 
-  .nav-cta-desktop {
+  /* Outlined "Start a project" button with gradient top-left edge */
+  .nav-cta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    padding-inline: var(--s-4);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    background-color: var(--paper);
+    border: 1px solid var(--grid-strong);
+    white-space: nowrap;
+  }
+
+  .nav-cta::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 100%;
+    height: 2px;
+    background: var(--brand);
+    pointer-events: none;
+  }
+
+  .nav-cta::after {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 2px;
+    height: 100%;
+    background: var(--brand);
+    pointer-events: none;
+  }
+
+  .nav-cta:hover {
+    background-color: var(--surface-50);
+  }
+
+  .nav-actions .nav-cta {
     display: none;
   }
 
-  @media (min-width: 1024px) {
-    .nav-cta-desktop {
-      display: flex;
-      align-items: center;
+  @media (min-width: 901px) {
+    .nav-actions .nav-cta {
+      display: inline-flex;
     }
   }
 
   .nav-toggle {
-    font-size: 14px;
-    line-height: 20px;
-    font-weight: 500;
-    color: var(--ink-900);
-    padding-block: var(--s-1);
-    padding-inline: var(--s-2);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    padding: var(--s-2) var(--s-2);
   }
 
-  .nav-toggle:hover {
-    color: var(--ink-800);
-  }
-
-  @media (min-width: 1024px) {
+  @media (min-width: 901px) {
     .nav-toggle {
       display: none;
     }
   }
 
-  /* Mobile menu overlay matching reference */
+  /* Mobile menu */
   .mobile-menu {
     position: fixed;
     inset: 0;
-    z-index: 50;
-    background-color: color-mix(in srgb, var(--ink-900) 24%, transparent);
+    z-index: 60;
+    background-color: rgba(20, 20, 20, 0.35);
+    padding: var(--s-4);
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 901px) {
     .mobile-menu {
       display: none !important;
     }
   }
 
   .mobile-menu__panel {
-    position: relative;
-    margin: var(--s-4);
+    background-color: var(--paper);
+    border: 1px solid var(--grid-strong);
+    padding: var(--s-5);
     max-height: calc(100dvh - 32px);
     overflow-y: auto;
-    border: 2px solid var(--line-strong);
-    background-color: var(--white);
-    padding: var(--s-4);
   }
 
   .mobile-menu__top {
@@ -402,85 +378,40 @@ import BrandMark from './BrandMark.astro';
   }
 
   .mobile-menu__nav {
-    margin-top: var(--s-10);
+    margin-top: var(--s-8);
     display: flex;
     flex-direction: column;
-    gap: var(--s-3);
+    border-top: 1px solid var(--grid);
   }
 
-  .mobile-summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 14px;
-    line-height: 20px;
-    color: var(--ink-900);
-    list-style: none;
-    cursor: pointer;
-    padding-block: var(--s-1);
-  }
-
-  .mobile-summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .mobile-sub {
-    margin-top: var(--s-3);
-    margin-left: var(--s-1);
-    padding-left: var(--s-3);
-    border-left: 1px solid var(--line);
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-4);
-  }
-
-  .mobile-sub__heading {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    line-height: 16px;
-    text-transform: uppercase;
-    letter-spacing: 0.025em;
-    color: var(--ink-72);
-  }
-
-  .mobile-sub__list {
-    margin-top: var(--s-2);
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-2);
-  }
-
-  .mobile-sub__link,
-  .mobile-sub__all,
   .mobile-link {
-    display: block;
-    font-size: 14px;
-    line-height: 20px;
-    color: var(--ink-900);
-    padding-block: var(--s-1);
-  }
-
-  .mobile-sub__link {
-    color: var(--ink-80);
-  }
-
-  .mobile-sub__all {
-    color: var(--ink-72);
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--grid);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink);
   }
 
   .mobile-menu__cta {
-    margin-top: var(--s-10);
-    display: flex;
-    align-items: center;
-    gap: var(--s-2);
+    margin-top: var(--s-6);
   }
 </style>
 
 <script is:inline>
   (() => {
+    const bar = document.getElementById('topAnnouncement');
+    const closeBtn = document.getElementById('announceClose');
+    if (bar && closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        bar.classList.add('hidden');
+      });
+    }
+
     const toggle = document.getElementById('navToggle');
     const menu = document.getElementById('mobileMenu');
-    const closeTargets = menu ? menu.querySelectorAll('[data-close-nav]') : [];
+    const closers = menu ? menu.querySelectorAll('[data-close-nav]') : [];
 
     const openNav = () => {
       if (!menu) return;
@@ -499,84 +430,17 @@ import BrandMark from './BrandMark.astro';
     };
 
     toggle?.addEventListener('click', () => {
-      const expanded = toggle.getAttribute('aria-expanded') === 'true';
-      expanded ? closeNav() : openNav();
+      toggle.getAttribute('aria-expanded') === 'true' ? closeNav() : openNav();
     });
-
-    closeTargets.forEach((el) => el.addEventListener('click', closeNav));
-    menu?.addEventListener('click', (event) => {
-      if (event.target === menu) closeNav();
+    closers.forEach((el) => el.addEventListener('click', closeNav));
+    menu?.addEventListener('click', (e) => {
+      if (e.target === menu) closeNav();
     });
     window.addEventListener('resize', () => {
-      if (window.innerWidth >= 1024) closeNav();
+      if (window.innerWidth > 900) closeNav();
     });
-
-    const dropdowns = Array.from(document.querySelectorAll('[data-dropdown]'));
-    const state = dropdowns.map((root) => ({
-      root,
-      trigger: root.querySelector('[data-dropdown-trigger]'),
-      panel: root.querySelector('[data-dropdown-panel]'),
-      hoverOpened: false,
-    }));
-
-    const close = (item) => {
-      item.panel?.classList.add('hidden');
-      item.trigger?.setAttribute('aria-expanded', 'false');
-      item.hoverOpened = false;
-    };
-
-    const closeAll = (except) => {
-      state.forEach((item) => {
-        if (item !== except) close(item);
-      });
-    };
-
-    const open = (item) => {
-      closeAll(item);
-      item.panel?.classList.remove('hidden');
-      item.trigger?.setAttribute('aria-expanded', 'true');
-    };
-
-    const canHover = window.matchMedia('(hover: hover)').matches;
-
-    state.forEach((item) => {
-      if (!item.trigger || !item.panel) return;
-      item.trigger.addEventListener('click', () => {
-        const isOpen = item.trigger.getAttribute('aria-expanded') === 'true';
-        if (isOpen && item.hoverOpened) {
-          item.hoverOpened = false;
-          return;
-        }
-        isOpen ? close(item) : open(item);
-      });
-      if (canHover) {
-        item.root.addEventListener('mouseenter', () => {
-          open(item);
-          item.hoverOpened = true;
-        });
-        item.root.addEventListener('mouseleave', () => close(item));
-      }
-      item.root.addEventListener('focusout', (event) => {
-        if (!item.root.contains(event.relatedTarget)) close(item);
-      });
-      item.root.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-          close(item);
-          item.trigger.focus();
-        }
-      });
-    });
-
-    document.addEventListener('click', (event) => {
-      const inside = state.some((item) => item.root.contains(event.target));
-      if (!inside) closeAll();
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        closeAll();
-        closeNav();
-      }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeNav();
     });
   })();
 </script>

@@ -75,7 +75,7 @@ const year = new Date().getFullYear();
       </ul>
     </div>
 
-    <!-- Giant edge-to-edge ANE wordmark -->
+    <!-- Giant centered ANE wordmark -->
     <div class="footer-wordmark-wrap">
       <a href="/" class="footer-wordmark-link" aria-label={`${SITE.name} — ${SITE.fullName}`}>
         <svg
@@ -115,9 +115,9 @@ const year = new Date().getFullYear();
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--grid);
     margin-top: var(--s-24);
-    background-color: var(--white);
+    background-color: var(--paper);
   }
 
   .footer-inner {
@@ -269,7 +269,7 @@ const year = new Date().getFullYear();
   .footer-wordmark-link {
     display: block;
     width: 100%;
-    max-width: 1180px;
+    max-width: 1004px;
     margin-inline: auto;
     color: var(--ink-900);
     transition: opacity var(--dur-base) var(--ease-out);

@@ -1,0 +1,17 @@
+.ane-robot { display: grid; grid-template-columns: 1fr 224px; align-items: center; gap: 16px; }
+.ane-stage { position: relative; height: min(640px, 76svh); min-width: 0; }
+.ane-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ane-robot ul { list-style: none; margin: 0; padding: 0; }
+.ane-robot button {
+  width: 100%; padding: 12px; text-align: left; cursor: pointer;
+  font: 12px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .05em;
+  color: #141414; background: transparent; border: 0; border-bottom: 1px solid rgba(20,20,20,.09);
+}
+.ane-robot button[aria-pressed="true"] { background: #141414; color: #efece6; }
+.ane-robot button:focus-visible { outline: 2px solid #ff3d8b; outline-offset: 2px; }
+
+@media (max-width: 900px) {
+  .ane-robot { grid-template-columns: 1fr; }
+  .ane-stage { height: 52svh; }
+  .ane-robot ul { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+}

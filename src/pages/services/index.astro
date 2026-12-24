@@ -31,13 +31,16 @@ import { SITE } from '../../content/site';
             <h2 class="service-row__title">{service.title}</h2>
             <p class="body-sm service-row__summary">{service.summary}</p>
             <div class="service-row__meta">
-              <p class="service-row__badge">{service.meta}</p>
+              <p class="service-row__badge">{service.priceInr}</p>
+              {service.priceUsd && <p class="mono-meta service-row__usd">{service.priceUsd}</p>}
               <p class="mono-meta service-row__cat">{service.badge}</p>
             </div>
           </div>
         </a>
       ))}
     </div>
+
+    <p class="mono-meta services-note">{SITE.servicesSection.extraCostNote}</p>
 
     <div class="services-page__cta">
       <a href="/contact" class="btn btn--primary btn--md" data-open-contact>
@@ -106,11 +109,11 @@ import { SITE } from '../../content/site';
     }
 
     .service-row__summary {
-      grid-column: span 5 / span 5;
+      grid-column: span 4 / span 4;
     }
 
     .service-row__meta {
-      grid-column: span 2 / span 2;
+      grid-column: span 3 / span 3;
       text-align: right;
     }
   }
@@ -147,8 +150,21 @@ import { SITE } from '../../content/site';
     color: var(--ink-900);
   }
 
+  .service-row__usd {
+    margin-top: var(--s-1);
+    color: var(--ink-dim);
+  }
+
   .service-row__cat {
     margin-top: var(--s-1);
+  }
+
+  .services-note {
+    margin-top: var(--s-8);
+    padding: var(--s-4);
+    border: 1px solid var(--grid);
+    border-left: 2px solid var(--ink-dim);
+    color: var(--ink-body);
   }
 
   .services-page__cta {
