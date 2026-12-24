@@ -1,184 +1,37 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroStage from '../components/HeroStage.astro';
-import Footer from '../components/Footer.astro';
+import Hero from '../components/Hero.astro';
+import CapabilitiesStrip from '../components/CapabilitiesStrip.astro';
+import ServicesGrid from '../components/ServicesGrid.astro';
+import ProcessSection from '../components/ProcessSection.astro';
+import StudioSection from '../components/StudioSection.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import CapabilitiesMarquee from '../components/CapabilitiesMarquee.astro';
 import FaqSection from '../components/FaqSection.astro';
 import { SITE } from '../content/site';
-import { SERVICES } from '../content/services';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: SITE.faqSection.items.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
 ---
 
-<BaseLayout title={`${SITE.name} — ${SITE.fullName}`} description={SITE.description}>
-  <HeroStage />
-
-  <main id="main-content">
-    <section class="section" aria-labelledby="services-heading">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Capabilities</p>
-            <h2 id="services-heading" class="section-title">
-              Seven disciplines, one studio
-            </h2>
-          </div>
-          <a href="/services" class="section-link">View all services</a>
-        </div>
-
-        <div class="service-list">
-          {
-            SERVICES.map((service) => (
-              <a href={`/services/${service.slug}`} class="service-row">
-                <span class="service-num">{service.number}</span>
-                <span class="service-title">{service.title}</span>
-                <span class="service-cat">{service.category}</span>
-                <span class="service-summary">{service.summary}</span>
-              </a>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
-    <section id="faq" class="section" aria-labelledby="faq-heading">
-      <div class="container faq-grid">
-        <div>
-          <p class="eyebrow">FAQ</p>
-          <h2 id="faq-heading" class="section-title">Common questions</h2>
-          <p class="faq-lead">
-            Clear answers on how ANE scopes and delivers each discipline.
-          </p>
-        </div>
-
-        <FaqSection items={SITE.faqs} />
-      </div>
-    </section>
-  </main>
-
-  <Footer />
+<BaseLayout title={SITE.title} description={SITE.description}>
+  <Hero />
+  <CapabilitiesStrip />
+  <ServicesGrid />
+  <ProcessSection />
+  <StudioSection />
+  <WorkGrid />
+  <CapabilitiesMarquee />
+  <FaqSection />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </BaseLayout>
-
-<style>
-  .section {
-    padding-block: 72px;
-    border-top: 1px solid var(--line);
-  }
-
-  .section-head {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-bottom: 36px;
-  }
-
-  .eyebrow {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 10px;
-  }
-
-  .section-title {
-    font-size: clamp(26px, 3.5vw, 38px);
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
-
-  .section-link {
-    font-size: 14px;
-    color: var(--nav);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
-  .section-link:hover {
-    color: var(--ink);
-  }
-
-  .service-list {
-    border-top: 1px solid var(--line);
-  }
-
-  .service-row {
-    display: grid;
-    grid-template-columns: 36px 1fr;
-    gap: 8px 16px;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--line);
-    transition: background-color 150ms ease;
-  }
-
-  .service-row:hover {
-    background-color: rgba(255, 255, 255, 0.03);
-  }
-
-  .service-num {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--muted);
-    padding-top: 4px;
-  }
-
-  .service-title {
-    font-size: 20px;
-    font-weight: 500;
-    color: var(--ink);
-  }
-
-  .service-cat {
-    grid-column: 2;
-    font-size: 12px;
-    color: var(--strip);
-  }
-
-  .service-summary {
-    grid-column: 2;
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--muted);
-    max-width: 56ch;
-  }
-
-  .faq-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
-  .faq-lead {
-    margin-top: 12px;
-    font-size: 15px;
-    color: var(--muted);
-    max-width: 40ch;
-  }
-
-  @media (min-width: 768px) {
-    .section {
-      padding-block: 96px;
-    }
-
-    .section-head {
-      flex-direction: row;
-      align-items: flex-end;
-      justify-content: space-between;
-    }
-
-    .service-row {
-      grid-template-columns: 56px 220px 140px 1fr;
-      align-items: baseline;
-      padding-inline: 12px;
-    }
-
-    .service-cat,
-    .service-summary {
-      grid-column: auto;
-    }
-
-    .faq-grid {
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: 64px;
-      align-items: start;
-    }
-  }
-</style>

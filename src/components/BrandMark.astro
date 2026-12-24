@@ -1,0 +1,78 @@
+---
+import { SITE } from '../content/site';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<span class="brand-mark">
+  <picture class="brand-pic">
+    <source srcset="/brand/ane-symbol.avif" type="image/avif" />
+    <img
+      src="/brand/ane-symbol.webp"
+      alt=""
+      width="22"
+      height="16"
+      decoding="async"
+      class="brand-img"
+      aria-hidden="true"
+    />
+  </picture>
+  <span class="brand-text">
+    <span class="brand-name">{SITE.name}</span>
+    {!compact && <span class="brand-sub">{SITE.fullName}</span>}
+  </span>
+</span>
+
+<style>
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    color: var(--ink);
+  }
+
+  .brand-pic {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .brand-img {
+    width: 22px;
+    height: 16px;
+    object-fit: contain;
+  }
+
+  .brand-text {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--s-2);
+    line-height: 1;
+  }
+
+  .brand-name {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--ink-900);
+  }
+
+  .brand-sub {
+    display: none;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-72);
+    white-space: nowrap;
+  }
+
+  @media (min-width: 1280px) {
+    .brand-sub {
+      display: inline;
+    }
+  }
+</style>

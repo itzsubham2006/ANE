@@ -1,0 +1,58 @@
+---
+import { SITE } from '../content/site';
+---
+
+<section id="studio" class="section-rule">
+  <div class="container section-pad">
+    <div class="studio-grid">
+      <div class="studio-grid__left">
+        <p class="eyebrow">{SITE.studioSection.eyebrow}</p>
+        <h2 class="h-section studio-title">
+          {SITE.studioSection.headingLead}{' '}
+          <span class="text-muted-heading">{SITE.studioSection.headingMuted}</span>
+        </h2>
+      </div>
+
+      <div class="studio-grid__right">
+        <p class="lead studio-lead">{SITE.studioSection.lead}</p>
+        <p class="body-sm studio-body">{SITE.studioSection.bodyOne}</p>
+        <p class="body-sm studio-body">{SITE.studioSection.bodyTwo}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .studio-grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: var(--s-12);
+  }
+
+  @media (min-width: 1024px) {
+    .studio-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .studio-grid__left {
+      grid-column: span 1 / span 1;
+    }
+
+    .studio-grid__right {
+      grid-column: span 3 / span 3;
+    }
+  }
+
+  .studio-title {
+    margin-top: var(--s-2);
+  }
+
+  .studio-lead {
+    max-width: 768px;
+  }
+
+  .studio-body {
+    margin-top: var(--s-4);
+    max-width: 768px;
+  }
+</style>

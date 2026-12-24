@@ -1,9 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import TopBar from '../../components/TopBar.astro';
-import Footer from '../../components/Footer.astro';
+import { SERVICES, type ServiceItem } from '../../content/services';
 import { SITE } from '../../content/site';
-import { SERVICES, type ServiceEntry } from '../../content/services';
 
 export function getStaticPaths() {
   return SERVICES.map((service) => ({
@@ -13,153 +11,269 @@ export function getStaticPaths() {
 }
 
 interface Props {
-  service: ServiceEntry;
+  service: ServiceItem;
 }
 
 const { service } = Astro.props;
+const others = SERVICES.filter((item) => item.slug !== service.slug);
 ---
 
-<BaseLayout title={`${service.title} — ${SITE.name}`} description={service.summary}>
-  <TopBar />
+<BaseLayout
+  title={`${service.title} — ${SITE.name} | Kokrajhar, Assam`}
+  description={service.summary}
+>
+  <section class="container detail-hero">
+    <a href="/services" class="mono-meta detail-back">← All services</a>
 
-  <main id="main-content" class="page">
-    <div class="container">
-      <a href="/services" class="back-link">&larr; All services</a>
+    <div class="detail-eyebrow">
+      <span
+        class:list={['pip pip--sm', service.tone === 'secondary' && 'pip--secondary']}
+        aria-hidden="true"
+      ></span>
+      <span class="mono-meta">{service.index} · {service.category}</span>
+    </div>
 
-      <header class="detail-head">
-        <div class="detail-meta">
-          <span class="detail-num">{service.number}</span>
-          <span class="detail-cat">{service.category}</span>
-        </div>
-        <h1 class="detail-title">{service.title}</h1>
-        <p class="detail-summary">{service.summary}</p>
-      </header>
+    <h1 class="h-hero detail-title">{service.title}</h1>
+    <p class="lead detail-lead">{service.summary}</p>
 
-      <div class="detail-grid">
-        <section class="detail-panel" aria-labelledby="deliverables-title">
-          <h2 id="deliverables-title" class="panel-title">Deliverables</h2>
-          <ul class="panel-list">
-            {service.deliverables.map((item) => <li>{item}</li>)}
-          </ul>
-        </section>
+    <div class="detail-actions">
+      <a href="/contact" class="btn btn--primary btn--md" data-open-contact>
+        {SITE.hero.primaryCta}
+      </a>
+      <a href="/work" class="btn btn--secondary btn--md">
+        See capabilities
+      </a>
+    </div>
 
-        <section class="detail-panel" aria-labelledby="process-title">
-          <h2 id="process-title" class="panel-title">Process</h2>
-          <ol class="panel-list ordered">
-            {service.process.map((step) => <li>{step}</li>)}
-          </ol>
-        </section>
+    {service.images.length > 0 && (
+      <div
+        class:list={[
+          'detail-gallery',
+          service.images.length === 1 && 'detail-gallery--single',
+        ]}
+      >
+        {service.images.map((img) => (
+          <div class="detail-frame">
+            <picture>
+              <source srcset={`${img.imageBase}.avif`} type="image/avif" />
+              <img
+                src={`${img.imageBase}.webp`}
+                alt={img.alt}
+                width={img.width}
+                height={img.height}
+                loading="lazy"
+                decoding="async"
+                class="detail-img"
+              />
+            </picture>
+          </div>
+        ))}
+      </div>
+    )}
+  </section>
+
+  <section class="section-rule">
+    <div class="container section-pad detail-grid">
+      <div>
+        <p class="eyebrow">Deliverables</p>
+        <h2 class="h-section detail-sub">What is included</h2>
+        <ul class="detail-list">
+          {service.deliverables.map((item) => (
+            <li class="detail-item">
+              <span class="pip pip--sm" aria-hidden="true"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <div class="detail-cta">
-        <a href="/contact" class="pill cta-pill">Contact ANE</a>
+      <div>
+        <p class="eyebrow">Workflow</p>
+        <h2 class="h-section detail-sub">How we deliver it</h2>
+        <ol class="detail-steps">
+          {service.process.map((step, i) => (
+            <li class="detail-step">
+              <span class="mono-meta detail-step__num">0{i + 1}</span>
+              <span class="detail-step__text">{step}</span>
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
-  </main>
+  </section>
 
-  <Footer />
+  <section class="section-rule">
+    <div class="container section-pad">
+      <p class="eyebrow">More from ANE</p>
+      <div class="other-grid">
+        {others.map((item) => (
+          <a href={`/services/${item.slug}`} class="other-link">
+            <span class="mono-meta">{item.index}</span>
+            <span class="other-title">{item.shortTitle}</span>
+            <span class="mono-meta" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-  .page {
-    padding-block: 48px 88px;
+  .detail-hero {
+    padding-top: var(--s-16);
+    padding-bottom: var(--s-16);
   }
 
-  .back-link {
+  .detail-back {
     display: inline-block;
-    font-size: 14px;
-    color: var(--nav);
-    margin-bottom: 24px;
+    color: var(--ink-72);
   }
 
-  .back-link:hover {
-    color: var(--ink);
+  .detail-back:hover {
+    color: var(--ink-900);
   }
 
-  .detail-head {
-    padding-bottom: 32px;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 32px;
-  }
-
-  .detail-meta {
+  .detail-eyebrow {
+    margin-top: var(--s-8);
     display: flex;
-    align-items: baseline;
-    gap: 14px;
-    margin-bottom: 10px;
-  }
-
-  .detail-num {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--muted);
-  }
-
-  .detail-cat {
-    font-size: 12px;
-    color: var(--strip);
+    align-items: center;
+    gap: var(--s-2);
   }
 
   .detail-title {
-    font-size: clamp(30px, 4.5vw, 44px);
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    margin-bottom: 14px;
+    margin-top: var(--s-4);
   }
 
-  .detail-summary {
-    font-size: 18px;
-    line-height: 1.5;
-    color: var(--muted);
-    max-width: 56ch;
+  .detail-lead {
+    margin-top: var(--s-6);
+    max-width: 672px;
+  }
+
+  .detail-actions {
+    margin-top: var(--s-10);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
+
+  .detail-gallery {
+    margin-top: var(--s-12);
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: var(--s-6);
+    align-items: start;
+  }
+
+  @media (min-width: 768px) {
+    .detail-gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .detail-gallery--single {
+      grid-template-columns: minmax(0, 720px);
+    }
+  }
+
+  .detail-frame {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background-color: var(--white);
+  }
+
+  .detail-img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   .detail-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: var(--s-12);
   }
 
-  .detail-panel {
-    padding: 24px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-  }
-
-  .panel-title {
-    font-size: 18px;
-    font-weight: 600;
-    margin-bottom: 16px;
-  }
-
-  .panel-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    font-size: 14px;
-    color: var(--muted);
-    padding-left: 18px;
-    list-style: disc;
-  }
-
-  .panel-list.ordered {
-    list-style: decimal;
-  }
-
-  .detail-cta {
-    margin-top: 32px;
-  }
-
-  .cta-pill {
-    height: 46px;
-    padding: 0 26px;
-    font-size: 15px;
-  }
-
-  @media (min-width: 768px) {
+  @media (min-width: 1024px) {
     .detail-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--s-16);
     }
+  }
+
+  .detail-sub {
+    margin-top: var(--s-2);
+  }
+
+  .detail-list,
+  .detail-steps {
+    margin-top: var(--s-8);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .detail-item,
+  .detail-step {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s-3);
+    padding-block: var(--s-4);
+    border-bottom: 1px solid var(--line);
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--ink-80);
+  }
+
+  .detail-item:last-child,
+  .detail-step:last-child {
+    border-bottom: 0;
+  }
+
+  .detail-item .pip {
+    margin-top: var(--s-2);
+  }
+
+  .detail-step__num {
+    color: var(--ink-800);
+    margin-top: var(--s-1);
+    flex-shrink: 0;
+  }
+
+  .other-grid {
+    margin-top: var(--s-8);
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: var(--s-4);
+  }
+
+  @media (min-width: 640px) {
+    .other-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .other-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .other-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+    padding: var(--s-4);
+    border: 1px solid var(--line);
+  }
+
+  .other-link:hover {
+    border-color: var(--ink-900);
+    background-color: var(--surface-50);
+  }
+
+  .other-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink-900);
+    margin-right: auto;
   }
 </style>

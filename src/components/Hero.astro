@@ -1,0 +1,67 @@
+---
+import { SITE } from '../content/site';
+---
+
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__status">
+      <span class="ping-wrap" aria-hidden="true">
+        <span class="ping-ring"></span>
+        <span class="ping-core"></span>
+      </span>
+      <p class="mono-meta">{SITE.statusBadge}</p>
+    </div>
+
+    <h1 class="h-hero">
+      {SITE.hero.headlineLead}{' '}
+      <span class="text-accent">{SITE.hero.headlineAccent}</span>
+    </h1>
+
+    <p class="lead hero__lead">
+      {SITE.hero.paragraph}
+    </p>
+
+    <div class="hero__actions">
+      <a href="/contact" class="btn btn--primary btn--md" data-open-contact>
+        {SITE.hero.primaryCta}
+      </a>
+      <a href={SITE.hero.secondaryCta.href} class="btn btn--secondary btn--md">
+        {SITE.hero.secondaryCta.label}
+      </a>
+    </div>
+
+    <p class="mono-meta hero__origin">
+      {SITE.hero.originLine}
+    </p>
+  </div>
+</section>
+
+<style>
+  .hero__inner {
+    padding-top: var(--s-24);
+    padding-bottom: var(--s-16);
+  }
+
+  .hero__status {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    margin-bottom: var(--s-6);
+  }
+
+  .hero__lead {
+    margin-top: var(--s-6);
+    max-width: 672px;
+  }
+
+  .hero__actions {
+    margin-top: var(--s-10);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
+
+  .hero__origin {
+    margin-top: var(--s-5);
+  }
+</style>

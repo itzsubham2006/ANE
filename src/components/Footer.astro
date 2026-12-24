@@ -1,159 +1,258 @@
 ---
 import { SITE } from '../content/site';
-import { SERVICES } from '../content/services';
+import BrandMark from './BrandMark.astro';
+const year = new Date().getFullYear();
 ---
 
-<footer class="footer">
+<footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-top">
-      <div class="footer-brand">
-        <a href="/" class="brand-row">
-          <img
-            src="/brand/ANE-Arctic-Circuit-symbol-dark.png"
-            alt={SITE.name}
-            width="28"
-            height="21"
-          />
-          <span>{SITE.name}</span>
+      <div>
+        <a href="/" aria-label={`${SITE.name} — ${SITE.fullName}`}>
+          <BrandMark />
         </a>
-        <p class="footer-desc">{SITE.description}</p>
+        <p class="body-sm footer-summary">{SITE.footer.summary}</p>
+        <address class="footer-address">
+          {SITE.location.fullAddressLines.map((line, i) => (
+            <>
+              {line}
+              {i < SITE.location.fullAddressLines.length - 1 && <br />}
+            </>
+          ))}
+        </address>
       </div>
 
-      <div class="footer-cols">
-        <div>
-          <p class="col-title">Services</p>
-          <ul class="col-list">
-            {
-              SERVICES.map((service) => (
-                <li>
-                  <a href={`/services/${service.slug}`} class="col-link">
-                    {service.number} {service.title}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
+      <div>
+        <p class="mono-meta">Explore</p>
+        <ul class="footer-list">
+          {SITE.footer.exploreLinks.map((link) => (
+            <li>
+              <a href={link.href} class="footer-link">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-        <div>
-          <p class="col-title">Navigate</p>
-          <ul class="col-list">
-            {
-              SITE.nav.map((item) => (
+      <div>
+        <p class="mono-meta">Direct contact</p>
+        <ul class="footer-list">
+          <li>
+            <a href={SITE.contact.emailHref} class="footer-link">
+              {SITE.contact.emailDisplay}
+            </a>
+          </li>
+          <li>
+            <a href={SITE.contact.phoneHref} class="footer-link">
+              {SITE.contact.phoneDisplay}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="mono-meta">Elsewhere</p>
+        <ul class="footer-list">
+          {SITE.contact.socials.map((item) => (
+            <li>
+              {item.href ? (
+                <a
+                  href={item.href}
+                  class="footer-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <span class="footer-muted">{item.label}: {item.value}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-mid">
+      <div class="footer-mid__head">
+        <p class="mono-meta">{SITE.footer.servicesHeading}</p>
+        <a href="/services" class="footer-all">
+          {SITE.footer.allServicesLabel}
+        </a>
+      </div>
+      <div class="footer-groups">
+        {SITE.footer.serviceGroups.map((group) => (
+          <div>
+            <p class="footer-group__title">{group.title}</p>
+            <ul class="footer-group__list">
+              {group.links.map((link) => (
                 <li>
-                  <a href={item.href} class="col-link">
-                    {item.label}
+                  <a href={link.href} class="footer-group__link">
+                    {link.label}
                   </a>
                 </li>
-              ))
-            }
-          </ul>
-        </div>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </div>
 
     <div class="footer-bottom">
-      <p>{SITE.name} — {SITE.fullName}</p>
-      <p>Built for clarity and speed.</p>
+      <p class="footer-copy">© {SITE.footer.copyrightHolder} {year}. All rights reserved.</p>
+      <p class="footer-copy">
+        <a href={SITE.contact.emailHref} class="footer-copy-link">{SITE.contact.emailDisplay}</a>
+        {' · '}
+        <a href={SITE.contact.phoneHref} class="footer-copy-link">{SITE.contact.phoneDisplay}</a>
+      </p>
     </div>
   </div>
 </footer>
 
 <style>
-  .footer {
+  .site-footer {
     border-top: 1px solid var(--line);
-    background: var(--bg);
-    padding-block: 64px 40px;
+    margin-top: var(--s-24);
   }
 
   .footer-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 48px;
+    padding-block: var(--s-12);
   }
 
   .footer-top {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .footer-brand {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .brand-row {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'Plus Jakarta Sans', 'Manrope', sans-serif;
-    font-weight: 700;
-    font-size: 18px;
-  }
-
-  .footer-desc {
-    max-width: 38ch;
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--muted);
-  }
-
-  .footer-cols {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
-  .col-title {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 14px;
-  }
-
-  .col-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .col-link {
-    font-size: 14px;
-    color: var(--nav);
-    transition: color 150ms ease;
-  }
-
-  .col-link:hover {
-    color: var(--ink);
-  }
-
-  .footer-bottom {
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    font-size: 13px;
-    color: var(--strip);
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: var(--s-8);
   }
 
   @media (min-width: 768px) {
     .footer-top {
-      grid-template-columns: 1fr 1.2fr;
-      gap: 64px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
+  }
 
-    .footer-cols {
-      grid-template-columns: repeat(2, 1fr);
-    }
+  .footer-summary {
+    margin-top: var(--s-3);
+    max-width: 280px;
+  }
 
-    .footer-bottom {
-      flex-direction: row;
-      justify-content: space-between;
+  .footer-address {
+    margin-top: var(--s-4);
+    font-style: normal;
+    font-size: 14px;
+    line-height: 1.625;
+    color: var(--ink-72);
+  }
+
+  .footer-list {
+    margin-top: var(--s-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-1);
+  }
+
+  .footer-link {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--ink-80);
+  }
+
+  .footer-link:hover {
+    color: var(--ink-900);
+  }
+
+  .footer-muted {
+    font-size: 12px;
+    line-height: 20px;
+    font-family: var(--font-mono);
+    color: var(--ink-72);
+  }
+
+  .footer-mid {
+    margin-top: var(--s-12);
+    padding-top: var(--s-6);
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-mid__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s-2);
+  }
+
+  .footer-all {
+    font-size: 14px;
+    color: var(--ink-72);
+  }
+
+  .footer-all:hover {
+    color: var(--ink-900);
+  }
+
+  .footer-groups {
+    margin-top: var(--s-4);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-5) var(--s-6);
+  }
+
+  @media (min-width: 640px) {
+    .footer-groups {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+  }
+
+  @media (min-width: 1024px) {
+    .footer-groups {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  .footer-group__title {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--ink-900);
+  }
+
+  .footer-group__list {
+    margin-top: var(--s-2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-1);
+  }
+
+  .footer-group__link {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--ink-72);
+  }
+
+  .footer-group__link:hover {
+    color: var(--ink-900);
+  }
+
+  .footer-bottom {
+    margin-top: var(--s-12);
+    padding-top: var(--s-6);
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-2);
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--ink-72);
+  }
+
+  .footer-copy-link:hover {
+    color: var(--ink-900);
   }
 </style>

@@ -1,138 +1,253 @@
-export interface ServiceEntry {
-  number: string;
+export interface ServiceImage {
+  imageBase: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+}
+
+export interface ServiceItem {
+  index: string;
   slug: string;
   title: string;
-  category: 'Web & Search' | 'Systems & AI' | 'Design & Print';
+  shortTitle: string;
+  category: 'Web & Search' | 'Software & Systems' | 'Design, Print & AI';
   summary: string;
+  meta: string;
+  badge: string;
+  tone: 'primary' | 'secondary';
+  images: readonly ServiceImage[];
   deliverables: readonly string[];
   process: readonly string[];
 }
 
-export const SERVICES: readonly ServiceEntry[] = [
+export const SERVICES: readonly ServiceItem[] = [
   {
-    number: '01',
+    index: '01',
     slug: 'websites',
     title: 'Websites',
+    shortTitle: 'Websites',
     category: 'Web & Search',
     summary:
-      'Fast, accessible static and marketing websites structured around clear typography and responsive grids.',
+      'Fast static and marketing websites structured around clean typography, semantic HTML, and responsive grids.',
+    meta: 'Static & fast',
+    badge: 'Performance',
+    tone: 'primary',
+    images: [
+      {
+        imageBase: '/images/work-websites',
+        alt: 'Laptop on a studio desk showing a responsive web design layout',
+        width: 800,
+        height: 500,
+      },
+      {
+        imageBase: '/images/work-webapps',
+        alt: 'WEB typography artwork composed of HTML, CSS, JavaScript, and responsive design terms',
+        width: 800,
+        height: 500,
+      },
+    ],
     deliverables: [
-      'Responsive layouts from 360px up',
-      'Clean semantic HTML and CSS',
-      'Static hosting and domain setup',
+      'Responsive layouts from 360px to 1920px',
+      'Clean semantic HTML, CSS, and minimal JS',
+      'Open Graph metadata, sitemap, and deployment',
     ],
     process: [
-      'Define page structure and written copy.',
-      'Build reusable components with strict spacing.',
-      'Verify performance, keyboard focus, and mobile viewports.',
+      'Map page sections, content hierarchy, and mobile breakpoints.',
+      'Build reusable components with strict 4px spacing and hard-edge styling.',
+      'Audit speed, contrast, keyboard focus, and cross-viewport rendering.',
     ],
   },
   {
-    number: '02',
+    index: '02',
     slug: 'seo',
     title: 'SEO',
+    shortTitle: 'SEO',
     category: 'Web & Search',
     summary:
-      'Technical structure, metadata, crawlability, and page speed improvements that help search engines index your site.',
+      'Technical structure, crawlability, metadata, structured data, and speed tuning built for search engines and AI answers.',
+    meta: 'Technical & local',
+    badge: 'Search',
+    tone: 'secondary',
+    images: [
+      {
+        imageBase: '/images/work-seo',
+        alt: 'Three white letter tiles spelling SEO arranged on a dark wooden surface',
+        width: 800,
+        height: 500,
+      },
+    ],
     deliverables: [
-      'Technical and structural site audit',
-      'Semantic headings, metadata, and schema',
-      'Core Web Vitals and asset optimization',
+      'Technical crawl, heading, and link audit',
+      'Meta descriptions, canonical tags, and XML sitemap',
+      'Local search groundwork for Kokrajhar and Assam',
     ],
     process: [
-      'Inspect indexing, broken links, and page speed.',
-      'Align page hierarchy and metadata with search intent.',
-      'Deliver prioritized technical fixes.',
+      'Review indexing status, semantic structure, and Core Web Vitals.',
+      'Align titles, descriptions, and schema with search intent.',
+      'Ship clean markup fixes ready for search crawling.',
     ],
   },
   {
-    number: '03',
+    index: '03',
     slug: 'web-apps',
-    title: 'Web Apps',
-    category: 'Web & Search',
+    title: 'Web Applications',
+    shortTitle: 'Web Apps',
+    category: 'Software & Systems',
     summary:
-      'Focused browser applications built with strict TypeScript, clear state handling, and maintainable architecture.',
+      'Focused browser tools and web applications built with strict TypeScript, clear state management, and lean bundles.',
+    meta: 'Custom build',
+    badge: 'Engineering',
+    tone: 'primary',
+    images: [
+      {
+        imageBase: '/images/work-webapps',
+        alt: 'WEB typography artwork composed of modern web engineering terms',
+        width: 800,
+        height: 500,
+      },
+    ],
     deliverables: [
-      'Typed frontend architecture',
-      'Accessible forms, tables, and interactive views',
-      'Loading, empty, and error state coverage',
+      'Typed frontend architecture and state flows',
+      'Accessible tables, filters, and interactive views',
+      'Clear loading, empty, and error state handling',
     ],
     process: [
-      'Map core user workflows and data models.',
-      'Implement modular components and client state.',
-      'Test edge cases and responsive breakpoints.',
+      'Define user workflows, inputs, and edge cases.',
+      'Implement small modular components with minimal dependencies.',
+      'Verify responsiveness, accessibility, and production build size.',
     ],
   },
   {
-    number: '04',
+    index: '04',
     slug: 'automation',
     title: 'Automation',
-    category: 'Systems & AI',
+    shortTitle: 'Automation',
+    category: 'Software & Systems',
     summary:
-      'Streamline repetitive operational tasks by connecting forms, spreadsheets, notifications, and internal tools.',
+      'Practical workflow automations connecting spreadsheets, webhooks, alerts, and repetitive operational steps.',
+    meta: 'Workflow ops',
+    badge: 'Systems',
+    tone: 'secondary',
+    images: [
+      {
+        imageBase: '/images/work-automation',
+        alt: 'Hand interacting with a connected hexagon network representing automation workflows',
+        width: 800,
+        height: 500,
+      },
+    ],
     deliverables: [
-      'Workflow mapping and bottleneck review',
-      'API and webhook integrations',
-      'Automated reporting and status alerts',
+      'Manual workflow audit and bottleneck mapping',
+      'API, webhook, and scheduled task integrations',
+      'Simple runbooks for ongoing operation',
     ],
     process: [
-      'Document manual steps and handoff points.',
-      'Connect tools with reliable error handling.',
-      'Hand over clear runbooks for your team.',
+      'Document repeated tasks and handoff points.',
+      'Connect tools with validation and failure handling.',
+      'Verify end-to-end runs and hand over documentation.',
     ],
   },
   {
-    number: '05',
+    index: '05',
     slug: 'logo-poster-design',
     title: 'Logo & Poster Design',
-    category: 'Design & Print',
+    shortTitle: 'Logo & Posters',
+    category: 'Design, Print & AI',
     summary:
-      'Geometric brand marks, identity systems, and print-ready posters built with restrained grids and crisp hierarchy.',
+      'Geometric brand marks, identity systems, and print-ready posters crafted with disciplined grids and sharp hierarchy.',
+    meta: 'Brand & print',
+    badge: 'Identity',
+    tone: 'primary',
+    images: [
+      {
+        imageBase: '/images/work-design',
+        alt: 'ANE brand identity showcase featuring Anything. Everything. typography and symbol mark',
+        width: 800,
+        height: 500,
+      },
+      {
+        imageBase: '/images/service-design-app',
+        alt: 'ANE mobile app icon concept mockup on a smartphone home screen',
+        width: 960,
+        height: 431,
+      },
+    ],
     deliverables: [
-      'Vector brand marks in SVG and PNG',
-      'Light and dark mark variations',
-      'Print-ready poster layouts',
+      'Vector brand marks in SVG and PNG formats',
+      'Light, dark, and monochrome mark variants',
+      'Print-ready poster layouts and export specs',
     ],
     process: [
-      'Establish visual direction and proportions.',
-      'Refine geometry across small and large sizes.',
-      'Export clean vector and print assets.',
+      'Establish visual direction, proportion, and typography.',
+      'Refine mark geometry across favicon and display sizes.',
+      'Deliver organized vector and print files.',
     ],
   },
   {
-    number: '06',
+    index: '06',
     slug: '3d-printing',
     title: '3D Printing',
-    category: 'Design & Print',
+    shortTitle: '3D Printing',
+    category: 'Design, Print & AI',
     summary:
-      'Precision 3D printed prototypes, enclosures, and custom parts fabricated to your dimensional requirements.',
+      'Custom 3D printed prototypes, enclosures, brackets, and small-batch physical parts fabricated to exact dimensions.',
+    meta: 'Rapid fabrication',
+    badge: 'Hardware',
+    tone: 'secondary',
+    images: [
+      {
+        imageBase: '/images/work-3dprint',
+        alt: '3D printer extruder printing a red brick tower model on a glass build plate',
+        width: 800,
+        height: 500,
+      },
+      {
+        imageBase: '/images/service-3dprint-machine',
+        alt: 'Enclosed black 3D printer displaying a finished prototype model inside the build chamber',
+        width: 800,
+        height: 800,
+      },
+    ],
     deliverables: [
-      'Model review and printability check',
-      'Material, layer, and infill tuning',
-      'Finished physical parts',
+      'STL/CAD printability and tolerance check',
+      'Material, infill, and layer-height configuration',
+      'Inspected, finished physical parts',
     ],
     process: [
-      'Review 3D model files and tolerances.',
-      'Configure slicing and support geometry.',
-      'Print, inspect, and finish before delivery.',
+      'Review supplied 3D files or dimensional sketches.',
+      'Tune orientation, supports, and slicer parameters.',
+      'Print, inspect fitment, and prepare for handoff in Kokrajhar.',
     ],
   },
   {
-    number: '07',
+    index: '07',
     slug: 'ai-tools',
     title: 'AI Tools',
-    category: 'Systems & AI',
+    shortTitle: 'AI Tools',
+    category: 'Design, Print & AI',
     summary:
-      'Practical AI utilities, document workflows, and prompt-driven assistants tailored to real business tasks.',
+      'Lightweight AI utilities, structured prompt workflows, and practical assistants tailored to everyday studio and business tasks.',
+    meta: 'Applied AI',
+    badge: 'Tooling',
+    tone: 'primary',
+    images: [
+      {
+        imageBase: '/images/service-ai-tools',
+        alt: 'Robotic hand touching a luminous glass interface symbolizing practical AI tools',
+        width: 612,
+        height: 382,
+      },
+    ],
     deliverables: [
-      'Use-case scoping and tool selection',
-      'Structured prompt and retrieval pipelines',
-      'Lightweight internal interfaces',
+      'Scoped use-case definition and model selection',
+      'Structured prompt and document pipelines',
+      'Clean interfaces with clear output guardrails',
     ],
     process: [
-      'Identify tasks where AI saves measurable time.',
-      'Build grounded workflows with clear guardrails.',
-      'Test output reliability before rollout.',
+      'Pinpoint tasks where automation or AI saves real effort.',
+      'Build grounded workflows with predictable outputs.',
+      'Validate accuracy and failure cases before rollout.',
     ],
   },
 ] as const;

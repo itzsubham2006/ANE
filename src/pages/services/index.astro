@@ -1,61 +1,161 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import TopBar from '../../components/TopBar.astro';
-import Footer from '../../components/Footer.astro';
-import { ServiceFilter } from '../../components/ServiceFilter';
-import { SITE } from '../../content/site';
 import { SERVICES } from '../../content/services';
+import { SITE } from '../../content/site';
 ---
 
-<BaseLayout title={`Services — ${SITE.name}`} description={SITE.description}>
-  <TopBar />
+<BaseLayout
+  title={`Services — ${SITE.name} (${SITE.fullName}) | Kokrajhar, Assam`}
+  description="Websites, SEO, web applications, automation, logo and poster design, 3D printing, and AI tools from ANE in Kokrajhar (783370), Assam."
+>
+  <section class="container services-page">
+    <h1 class="h-hero">
+      Five plus services.{' '}
+      <span class="text-accent">One studio.</span>
+    </h1>
+    <p class="lead services-page__lead">
+      {SITE.hero.paragraph}. Built out of Kokrajhar ({SITE.location.postalCode}), {SITE.location.state}, near Central Institute of Technology.
+    </p>
 
-  <main id="main-content" class="page">
-    <div class="container">
-      <header class="page-head">
-        <p class="eyebrow">Capabilities</p>
-        <h1 class="page-title">Services</h1>
-        <p class="page-lead">
-          Seven core disciplines across web engineering, search, automation, brand design,
-          3D printing, and AI tools.
-        </p>
-      </header>
-
-      <ServiceFilter client:load services={SERVICES} />
+    <div class="service-rows">
+      {SERVICES.map((service) => (
+        <a href={`/services/${service.slug}`} class="service-row">
+          <div class="service-row__grid">
+            <div class="service-row__index">
+              <span
+                class:list={['pip pip--sm', service.tone === 'secondary' && 'pip--secondary']}
+                aria-hidden="true"
+              ></span>
+              <span class="mono-meta">{service.index}</span>
+            </div>
+            <h2 class="service-row__title">{service.title}</h2>
+            <p class="body-sm service-row__summary">{service.summary}</p>
+            <div class="service-row__meta">
+              <p class="service-row__badge">{service.meta}</p>
+              <p class="mono-meta service-row__cat">{service.badge}</p>
+            </div>
+          </div>
+        </a>
+      ))}
     </div>
-  </main>
 
-  <Footer />
+    <div class="services-page__cta">
+      <a href="/contact" class="btn btn--primary btn--md" data-open-contact>
+        {SITE.hero.primaryCta}
+      </a>
+      <p class="body-sm">
+        Not sure which discipline fits? Reach out directly with what you are building.
+      </p>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-  .page {
-    padding-block: 56px 88px;
+  .services-page {
+    padding-block: var(--s-24);
   }
 
-  .page-head {
-    margin-bottom: 36px;
+  .services-page__lead {
+    margin-top: var(--s-6);
+    max-width: 672px;
   }
 
-  .eyebrow {
-    font-size: 12px;
+  .service-rows {
+    margin-top: var(--s-16);
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .service-row {
+    display: block;
+    padding-block: var(--s-8);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .service-row:last-child {
+    border-bottom: 0;
+  }
+
+  @media (min-width: 768px) {
+    .service-row {
+      padding-block: var(--s-10);
+    }
+  }
+
+  .service-row__grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: var(--s-4);
+    align-items: start;
+  }
+
+  @media (min-width: 768px) {
+    .service-row__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--s-8);
+    }
+
+    .service-row__index {
+      grid-column: span 1 / span 1;
+    }
+
+    .service-row__title {
+      grid-column: span 4 / span 4;
+    }
+
+    .service-row__summary {
+      grid-column: span 5 / span 5;
+    }
+
+    .service-row__meta {
+      grid-column: span 2 / span 2;
+      text-align: right;
+    }
+  }
+
+  .service-row__index {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+
+  .service-row__title {
+    font-size: 28px;
+    line-height: 32px;
     font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 10px;
+    letter-spacing: -0.025em;
+    color: var(--ink-900);
   }
 
-  .page-title {
-    font-size: clamp(32px, 5vw, 48px);
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    margin-bottom: 12px;
+  @media (min-width: 1024px) {
+    .service-row__title {
+      font-size: 40px;
+      line-height: 44px;
+    }
   }
 
-  .page-lead {
+  .service-row:hover .service-row__title {
+    color: var(--ink-800);
+  }
+
+  .service-row__badge {
     font-size: 16px;
-    color: var(--muted);
-    max-width: 54ch;
+    line-height: 24px;
+    font-weight: 500;
+    color: var(--ink-900);
+  }
+
+  .service-row__cat {
+    margin-top: var(--s-1);
+  }
+
+  .services-page__cta {
+    margin-top: var(--s-16);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-4);
   }
 </style>

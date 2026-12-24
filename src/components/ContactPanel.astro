@@ -1,0 +1,201 @@
+---
+import { SITE } from '../content/site';
+---
+
+<dialog
+  id="contact-panel"
+  class="contact-dialog"
+  aria-labelledby="contact-panel-title"
+>
+  <div class="contact-dialog__inner">
+    <div class="contact-dialog__head">
+      <div class="contact-dialog__title-group">
+        <span class="pip pip--sm" aria-hidden="true"></span>
+        <h2 id="contact-panel-title" class="contact-dialog__title">
+          {SITE.contact.panelTitle}
+        </h2>
+      </div>
+      <button
+        type="button"
+        class="contact-dialog__close"
+        data-close-contact
+        aria-label="Close contact panel"
+      >
+        Close
+      </button>
+    </div>
+
+    <p class="body-sm contact-dialog__intro">{SITE.contact.panelIntro}</p>
+
+    <div class="contact-list">
+      <div class="contact-row">
+        <span class="mono-meta">Email</span>
+        <a href={SITE.contact.emailHref} class="contact-link">
+          {SITE.contact.emailDisplay}
+        </a>
+      </div>
+
+      <div class="contact-row">
+        <span class="mono-meta">Phone</span>
+        <a href={SITE.contact.phoneHref} class="contact-link">
+          {SITE.contact.phoneDisplay}
+        </a>
+      </div>
+
+      {
+        SITE.contact.socials.map((item) => (
+          <div class="contact-row">
+            <span class="mono-meta">{item.label}</span>
+            {item.href ? (
+              <a
+                href={item.href}
+                class="contact-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {item.value}
+              </a>
+            ) : (
+              <span class="contact-placeholder">{item.value}</span>
+            )}
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="mono-meta contact-dialog__foot">
+      {SITE.location.city} ({SITE.location.postalCode}), {SITE.location.state} · {SITE.location.landmark}
+    </p>
+  </div>
+</dialog>
+
+<style>
+  .contact-dialog {
+    width: min(calc(100vw - 32px), 480px);
+    margin: auto;
+    padding: 0;
+    border: 2px solid var(--ink-900);
+    border-radius: var(--radius);
+    background-color: var(--white);
+    color: var(--ink);
+  }
+
+  .contact-dialog::backdrop {
+    background-color: color-mix(in srgb, var(--ink-900) 48%, transparent);
+  }
+
+  .contact-dialog__inner {
+    padding: var(--s-6);
+  }
+
+  .contact-dialog__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+  }
+
+  .contact-dialog__title-group {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+
+  .contact-dialog__title {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--ink-900);
+  }
+
+  .contact-dialog__close {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    color: var(--ink-72);
+    padding: var(--s-2) var(--s-3);
+    border: 1px solid var(--line-strong);
+  }
+
+  .contact-dialog__close:hover {
+    color: var(--ink-900);
+    background-color: var(--surface-50);
+  }
+
+  .contact-dialog__intro {
+    margin-top: var(--s-3);
+  }
+
+  .contact-list {
+    margin-top: var(--s-6);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-4);
+    padding-block: var(--s-4);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .contact-row:last-child {
+    border-bottom: 0;
+  }
+
+  .contact-link {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 500;
+    color: var(--ink-900);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--line-strong);
+  }
+
+  .contact-link:hover {
+    color: var(--ink-800);
+    text-decoration-color: var(--ink-800);
+  }
+
+  .contact-placeholder {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-72);
+  }
+
+  .contact-dialog__foot {
+    margin-top: var(--s-6);
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const dialog = document.getElementById('contact-panel');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+
+    const openers = document.querySelectorAll('[data-open-contact]');
+    const closers = dialog.querySelectorAll('[data-close-contact]');
+
+    openers.forEach((el) => {
+      el.addEventListener('click', (event) => {
+        event.preventDefault();
+        if (!dialog.open) dialog.showModal();
+      });
+    });
+
+    closers.forEach((el) => {
+      el.addEventListener('click', () => dialog.close());
+    });
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  })();
+</script>

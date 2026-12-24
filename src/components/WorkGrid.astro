@@ -1,0 +1,170 @@
+---
+import { SITE } from '../content/site';
+import { WORK_ITEMS } from '../content/work';
+---
+
+<section id="work" class="section-rule">
+  <div class="container section-pad">
+    <div class="work-head">
+      <div>
+        <p class="eyebrow">{SITE.workSection.eyebrow}</p>
+        <h2 class="h-section work-head__title">
+          {SITE.workSection.headingLead}{' '}
+          <span class="text-muted-heading">{SITE.workSection.headingMuted}</span>
+        </h2>
+      </div>
+      <a href={SITE.workSection.allLinkHref} class="work-all work-all--desktop">
+        {SITE.workSection.allLinkLabel}
+      </a>
+    </div>
+
+    <div class="work-grid">
+      {WORK_ITEMS.map((item) => (
+        <a href={`/services/${item.serviceSlug}`} class="work-card">
+          <div class="work-frame">
+            <picture>
+              <source srcset={`${item.imageBase}.avif`} type="image/avif" />
+              <img
+                src={`${item.imageBase}.webp`}
+                alt={item.alt}
+                width="800"
+                height="500"
+                loading="lazy"
+                decoding="async"
+                class="work-img"
+              />
+            </picture>
+          </div>
+          <div class="work-meta">
+            <div>
+              <h3 class="work-card__title">{item.title}</h3>
+              <p class="mono-meta work-card__cat">{item.category}</p>
+            </div>
+            <p class="mono-meta work-card__outcome">{item.outcome}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <a href={SITE.workSection.allLinkHref} class="work-all work-all--mobile">
+      {SITE.workSection.allLinkLabel}
+    </a>
+  </div>
+</section>
+
+<style>
+  .work-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--s-4);
+    margin-bottom: var(--s-10);
+  }
+
+  .work-head__title {
+    margin-top: var(--s-2);
+    max-width: 768px;
+  }
+
+  .work-all {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--ink-72);
+    white-space: nowrap;
+  }
+
+  .work-all:hover {
+    color: var(--ink-900);
+  }
+
+  .work-all--desktop {
+    display: none;
+  }
+
+  .work-all--mobile {
+    display: inline-flex;
+    align-items: center;
+    margin-top: var(--s-8);
+  }
+
+  @media (min-width: 768px) {
+    .work-all--desktop {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .work-all--mobile {
+      display: none;
+    }
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: var(--s-6);
+  }
+
+  @media (min-width: 640px) {
+    .work-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .work-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .work-card {
+    display: block;
+  }
+
+  .work-frame {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background-color: var(--surface-50);
+    aspect-ratio: 16 / 10;
+  }
+
+  .work-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+
+  .work-card:hover .work-img {
+    transform: scale(1.03);
+  }
+
+  .work-meta {
+    margin-top: var(--s-4);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--s-3);
+  }
+
+  .work-card__title {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 500;
+    color: var(--ink-900);
+  }
+
+  .work-card:hover .work-card__title {
+    color: var(--ink-800);
+  }
+
+  .work-card__cat {
+    margin-top: var(--s-1);
+  }
+
+  .work-card__outcome {
+    color: var(--ink-800);
+    text-align: right;
+    flex-shrink: 0;
+  }
+</style>

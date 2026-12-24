@@ -1,34 +1,90 @@
 ---
-import '../styles/theme.css';
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '../styles/global.css';
+import { SITE } from '../content/site';
+import Header from '../components/Header.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Footer from '../components/Footer.astro';
+import ContactPanel from '../components/ContactPanel.astro';
 
 interface Props {
-  title: string;
+  title?: string;
   description?: string;
+  showCta?: boolean;
 }
 
 const {
-  title,
-  description = 'ANE — Websites, SEO, Web Apps, Automation, Logo & Poster Design, 3D Printing, and AI Tools.',
+  title = SITE.title,
+  description = SITE.description,
+  showCta = true,
 } = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, SITE.url).href;
+const ogImageUrl = new URL('/og-default.png', SITE.url).href;
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['Organization', 'LocalBusiness'],
+  name: `${SITE.name} (${SITE.fullName})`,
+  url: SITE.url,
+  description: SITE.description,
+  email: SITE.contact.emailHref.replace(/^mailto:/, ''),
+  telephone: SITE.contact.phoneHref.replace(/^tel:/, ''),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.location.landmark,
+    addressLocality: SITE.location.city,
+    addressRegion: SITE.location.state,
+    postalCode: SITE.location.postalCode,
+    addressCountry: 'IN',
+  },
+};
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/png" href="/brand/ANE-Arctic-Circuit-app-icon-dark.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Plus+Jakarta+Sans:wght@700&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="author" content={`${SITE.name} (${SITE.fullName})`} />
+    <meta name="theme-color" content="#111111" />
+    <meta name="robots" content="index, follow" />
+
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={SITE.locale} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Favicons & Manifest -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
-    <slot />
+    <Header />
+    <main id="main-content">
+      <slot />
+    </main>
+    {showCta && <CtaBand />}
+    <Footer />
+    <ContactPanel />
   </body>
 </html>

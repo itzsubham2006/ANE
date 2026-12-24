@@ -1,0 +1,39 @@
+---
+import { SITE } from '../content/site';
+---
+
+<section class="strip" aria-label="Core studio focus">
+  <ul class="container strip__list">
+    {SITE.stripItems.map((item) => (
+      <li class="strip__item">
+        <span
+          class:list={['pip pip--sm', item.tone === 'secondary' && 'pip--secondary']}
+          aria-hidden="true"
+        ></span>
+        <span class="mono-meta">{item.label}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .strip {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .strip__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-3) var(--s-6);
+    padding-block: var(--s-4);
+  }
+
+  .strip__item {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+</style>
