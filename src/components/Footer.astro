@@ -1,0 +1,159 @@
+---
+import { SITE } from '../content/site';
+import { SERVICES } from '../content/services';
+---
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="brand-row">
+          <img
+            src="/brand/ANE-Arctic-Circuit-symbol-dark.png"
+            alt={SITE.name}
+            width="28"
+            height="21"
+          />
+          <span>{SITE.name}</span>
+        </a>
+        <p class="footer-desc">{SITE.description}</p>
+      </div>
+
+      <div class="footer-cols">
+        <div>
+          <p class="col-title">Services</p>
+          <ul class="col-list">
+            {
+              SERVICES.map((service) => (
+                <li>
+                  <a href={`/services/${service.slug}`} class="col-link">
+                    {service.number} {service.title}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div>
+          <p class="col-title">Navigate</p>
+          <ul class="col-list">
+            {
+              SITE.nav.map((item) => (
+                <li>
+                  <a href={item.href} class="col-link">
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>{SITE.name} — {SITE.fullName}</p>
+      <p>Built for clarity and speed.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+    padding-block: 64px 40px;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .brand-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Plus Jakarta Sans', 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+  }
+
+  .footer-desc {
+    max-width: 38ch;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .footer-cols {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .col-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .col-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .col-link {
+    font-size: 14px;
+    color: var(--nav);
+    transition: color 150ms ease;
+  }
+
+  .col-link:hover {
+    color: var(--ink);
+  }
+
+  .footer-bottom {
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--strip);
+  }
+
+  @media (min-width: 768px) {
+    .footer-top {
+      grid-template-columns: 1fr 1.2fr;
+      gap: 64px;
+    }
+
+    .footer-cols {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-bottom {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+</style>

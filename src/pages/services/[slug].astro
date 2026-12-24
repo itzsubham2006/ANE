@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopBar from '../../components/TopBar.astro';
+import Footer from '../../components/Footer.astro';
+import { SITE } from '../../content/site';
+import { SERVICES, type ServiceEntry } from '../../content/services';
+
+export function getStaticPaths() {
+  return SERVICES.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ServiceEntry;
+}
+
+const { service } = Astro.props;
+---
+
+<BaseLayout title={`${service.title} — ${SITE.name}`} description={service.summary}>
+  <TopBar />
+
+  <main id="main-content" class="page">
+    <div class="container">
+      <a href="/services" class="back-link">&larr; All services</a>
+
+      <header class="detail-head">
+        <div class="detail-meta">
+          <span class="detail-num">{service.number}</span>
+          <span class="detail-cat">{service.category}</span>
+        </div>
+        <h1 class="detail-title">{service.title}</h1>
+        <p class="detail-summary">{service.summary}</p>
+      </header>
+
+      <div class="detail-grid">
+        <section class="detail-panel" aria-labelledby="deliverables-title">
+          <h2 id="deliverables-title" class="panel-title">Deliverables</h2>
+          <ul class="panel-list">
+            {service.deliverables.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+
+        <section class="detail-panel" aria-labelledby="process-title">
+          <h2 id="process-title" class="panel-title">Process</h2>
+          <ol class="panel-list ordered">
+            {service.process.map((step) => <li>{step}</li>)}
+          </ol>
+        </section>
+      </div>
+
+      <div class="detail-cta">
+        <a href="/contact" class="pill cta-pill">Contact ANE</a>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: 48px 88px;
+  }
+
+  .back-link {
+    display: inline-block;
+    font-size: 14px;
+    color: var(--nav);
+    margin-bottom: 24px;
+  }
+
+  .back-link:hover {
+    color: var(--ink);
+  }
+
+  .detail-head {
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 32px;
+  }
+
+  .detail-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+
+  .detail-num {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .detail-cat {
+    font-size: 12px;
+    color: var(--strip);
+  }
+
+  .detail-title {
+    font-size: clamp(30px, 4.5vw, 44px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+
+  .detail-summary {
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--muted);
+    max-width: 56ch;
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .detail-panel {
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .panel-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .panel-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--muted);
+    padding-left: 18px;
+    list-style: disc;
+  }
+
+  .panel-list.ordered {
+    list-style: decimal;
+  }
+
+  .detail-cta {
+    margin-top: 32px;
+  }
+
+  .cta-pill {
+    height: 46px;
+    padding: 0 26px;
+    font-size: 15px;
+  }
+
+  @media (min-width: 768px) {
+    .detail-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopBar from '../../components/TopBar.astro';
+import Footer from '../../components/Footer.astro';
+import { ServiceFilter } from '../../components/ServiceFilter';
+import { SITE } from '../../content/site';
+import { SERVICES } from '../../content/services';
+---
+
+<BaseLayout title={`Services — ${SITE.name}`} description={SITE.description}>
+  <TopBar />
+
+  <main id="main-content" class="page">
+    <div class="container">
+      <header class="page-head">
+        <p class="eyebrow">Capabilities</p>
+        <h1 class="page-title">Services</h1>
+        <p class="page-lead">
+          Seven core disciplines across web engineering, search, automation, brand design,
+          3D printing, and AI tools.
+        </p>
+      </header>
+
+      <ServiceFilter client:load services={SERVICES} />
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: 56px 88px;
+  }
+
+  .page-head {
+    margin-bottom: 36px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .page-title {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+
+  .page-lead {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 54ch;
+  }
+</style>

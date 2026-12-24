@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TopBar from '../components/TopBar.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../content/site';
+---
+
+<BaseLayout title={`Contact — ${SITE.name}`} description={SITE.contact.lead}>
+  <TopBar />
+
+  <main id="main-content" class="page">
+    <div class="container">
+      <header class="page-head">
+        <p class="eyebrow">Contact</p>
+        <h1 class="page-title">{SITE.contact.heading}</h1>
+        <p class="page-lead">{SITE.contact.lead}</p>
+      </header>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <span class="card-label">Email</span>
+          <a href={`mailto:${SITE.contact.email}`} class="card-value">
+            {SITE.contact.email}
+          </a>
+          <p class="card-note">Direct inquiries and project briefs.</p>
+        </div>
+
+        <div class="contact-card">
+          <span class="card-label">Services</span>
+          <a href="/services" class="card-value">Explore all 7 disciplines</a>
+          <p class="card-note">Websites, SEO, Web Apps, Automation, Design, 3D Printing &amp; AI Tools.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: 56px 96px;
+  }
+
+  .page-head {
+    margin-bottom: 36px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .page-title {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+
+  .page-lead {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 52ch;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    max-width: 760px;
+  }
+
+  .contact-card {
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .card-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .card-value {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .card-note {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  @media (min-width: 768px) {
+    .contact-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
