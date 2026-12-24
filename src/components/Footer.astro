@@ -1,30 +1,16 @@
 ---
 import { SITE } from '../content/site';
-import BrandMark from './BrandMark.astro';
+import { SERVICES } from '../content/services';
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="container footer-inner">
+    <!-- Top row: MENU left, SERVICES right -->
     <div class="footer-top">
-      <div>
-        <a href="/" aria-label={`${SITE.name} — ${SITE.fullName}`}>
-          <BrandMark />
-        </a>
-        <p class="body-sm footer-summary">{SITE.footer.summary}</p>
-        <address class="footer-address">
-          {SITE.location.fullAddressLines.map((line, i) => (
-            <>
-              {line}
-              {i < SITE.location.fullAddressLines.length - 1 && <br />}
-            </>
-          ))}
-        </address>
-      </div>
-
-      <div>
-        <p class="mono-meta">Explore</p>
-        <ul class="footer-list">
+      <div class="footer-block">
+        <p class="footer-label">Menu</p>
+        <ul class="footer-inline-list">
           {SITE.footer.exploreLinks.map((link) => (
             <li>
               <a href={link.href} class="footer-link">
@@ -35,76 +21,93 @@ const year = new Date().getFullYear();
         </ul>
       </div>
 
-      <div>
-        <p class="mono-meta">Direct contact</p>
-        <ul class="footer-list">
-          <li>
-            <a href={SITE.contact.emailHref} class="footer-link">
-              {SITE.contact.emailDisplay}
-            </a>
-          </li>
-          <li>
-            <a href={SITE.contact.phoneHref} class="footer-link">
-              {SITE.contact.phoneDisplay}
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <div>
-        <p class="mono-meta">Elsewhere</p>
-        <ul class="footer-list">
-          {SITE.contact.socials.map((item) => (
+      <div class="footer-block footer-block--services">
+        <p class="footer-label">Services</p>
+        <ul class="footer-inline-list footer-inline-list--services">
+          {SERVICES.map((service) => (
             <li>
-              {item.href ? (
-                <a
-                  href={item.href}
-                  class="footer-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {item.label}
-                </a>
-              ) : (
-                <span class="footer-muted">{item.label}: {item.value}</span>
-              )}
+              <a href={`/services/${service.slug}`} class="footer-link">
+                {service.title}
+              </a>
             </li>
           ))}
         </ul>
       </div>
     </div>
 
+    <!-- Middle row: location/contact left, stacked social chips right -->
     <div class="footer-mid">
-      <div class="footer-mid__head">
-        <p class="mono-meta">{SITE.footer.servicesHeading}</p>
-        <a href="/services" class="footer-all">
-          {SITE.footer.allServicesLabel}
-        </a>
+      <div class="footer-meta">
+        <p class="footer-meta-line">
+          {SITE.location.city} ({SITE.location.postalCode}), {SITE.location.state} · {SITE.location.landmark}
+        </p>
+        <p class="footer-meta-line">
+          <a href={SITE.contact.emailHref} class="footer-meta-link">
+            {SITE.contact.emailDisplay}
+          </a>
+        </p>
+        <p class="footer-meta-line">
+          <a href={SITE.contact.phoneHref} class="footer-meta-link">
+            {SITE.contact.phoneDisplay}
+          </a>
+        </p>
       </div>
-      <div class="footer-groups">
-        {SITE.footer.serviceGroups.map((group) => (
-          <div>
-            <p class="footer-group__title">{group.title}</p>
-            <ul class="footer-group__list">
-              {group.links.map((link) => (
-                <li>
-                  <a href={link.href} class="footer-group__link">
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+
+      <ul class="footer-chips">
+        {SITE.contact.socials.map((item) => (
+          <li>
+            {item.href ? (
+              <a
+                href={item.href}
+                class="footer-chip"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <span class="footer-chip footer-chip--placeholder">
+                {item.label}
+              </span>
+            )}
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
 
+    <!-- Giant edge-to-edge ANE wordmark -->
+    <div class="footer-wordmark-wrap">
+      <a href="/" class="footer-wordmark-link" aria-label={`${SITE.name} — ${SITE.fullName}`}>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1200 208"
+          width="1200"
+          height="208"
+          preserveAspectRatio="xMidYMid meet"
+          role="img"
+          aria-label="ANE"
+          class="footer-wordmark"
+        >
+          <title>ANE</title>
+          <g fill="currentColor">
+            <path
+              fill-rule="evenodd"
+              d="M126 0 H246 L372 208 H292 L264 162 H108 L80 208 H0 Z M164 48 L124 116 H248 L208 48 Z"
+            />
+            <path d="M416 0 H512 L710 136 V0 H784 V208 H688 L490 72 V208 H416 Z" />
+            <path d="M840 0 H1200 V48 H914 V80 H1172 V128 H914 V160 H1200 V208 H840 Z" />
+          </g>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Centered colophon -->
     <div class="footer-bottom">
-      <p class="footer-copy">© {SITE.footer.copyrightHolder} {year}. All rights reserved.</p>
-      <p class="footer-copy">
-        <a href={SITE.contact.emailHref} class="footer-copy-link">{SITE.contact.emailDisplay}</a>
-        {' · '}
-        <a href={SITE.contact.phoneHref} class="footer-copy-link">{SITE.contact.phoneDisplay}</a>
+      <p class="footer-colophon">
+        {SITE.location.city} ({SITE.location.postalCode}) · {SITE.location.state} · {SITE.location.country}
+      </p>
+      <p class="footer-colophon">
+        © {SITE.footer.copyrightHolder} {year}. All rights reserved.
       </p>
     </div>
   </div>
@@ -114,145 +117,187 @@ const year = new Date().getFullYear();
   .site-footer {
     border-top: 1px solid var(--line);
     margin-top: var(--s-24);
+    background-color: var(--white);
   }
 
   .footer-inner {
-    padding-block: var(--s-12);
+    padding-top: var(--s-12);
+    padding-bottom: var(--s-8);
   }
 
+  /* Top nav row */
   .footer-top {
     display: grid;
     grid-template-columns: repeat(1, minmax(0, 1fr));
-    gap: var(--s-8);
+    gap: var(--s-10);
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 1024px) {
     .footer-top {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+      gap: var(--s-12);
     }
   }
 
-  .footer-summary {
-    margin-top: var(--s-3);
-    max-width: 280px;
-  }
-
-  .footer-address {
-    margin-top: var(--s-4);
-    font-style: normal;
-    font-size: 14px;
-    line-height: 1.625;
+  .footer-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
     color: var(--ink-72);
+    margin-bottom: var(--s-4);
   }
 
-  .footer-list {
-    margin-top: var(--s-3);
+  .footer-inline-list {
     display: flex;
-    flex-direction: column;
-    gap: var(--s-1);
+    flex-wrap: wrap;
+    gap: var(--s-3) var(--s-5);
+  }
+
+  .footer-inline-list--services {
+    gap: var(--s-3) var(--s-6);
   }
 
   .footer-link {
     font-size: 14px;
     line-height: 20px;
-    color: var(--ink-80);
+    font-weight: 400;
+    color: var(--ink-900);
   }
 
   .footer-link:hover {
-    color: var(--ink-900);
+    color: var(--ink-800);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
-  .footer-muted {
-    font-size: 12px;
-    line-height: 20px;
-    font-family: var(--font-mono);
-    color: var(--ink-72);
-  }
-
+  /* Middle contact & social chips row */
   .footer-mid {
-    margin-top: var(--s-12);
-    padding-top: var(--s-6);
-    border-top: 1px solid var(--line);
-  }
-
-  .footer-mid__head {
+    margin-top: var(--s-16);
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
+    flex-direction: column;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: var(--s-2);
-  }
-
-  .footer-all {
-    font-size: 14px;
-    color: var(--ink-72);
-  }
-
-  .footer-all:hover {
-    color: var(--ink-900);
-  }
-
-  .footer-groups {
-    margin-top: var(--s-4);
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s-5) var(--s-6);
+    gap: var(--s-6);
   }
 
   @media (min-width: 640px) {
-    .footer-groups {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .footer-mid {
+      flex-direction: row;
+      align-items: flex-end;
     }
   }
 
-  @media (min-width: 1024px) {
-    .footer-groups {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-  }
-
-  .footer-group__title {
-    font-size: 14px;
-    line-height: 20px;
-    font-weight: 500;
-    color: var(--ink-900);
-  }
-
-  .footer-group__list {
-    margin-top: var(--s-2);
+  .footer-meta {
     display: flex;
     flex-direction: column;
     gap: var(--s-1);
   }
 
-  .footer-group__link {
-    font-size: 14px;
+  .footer-meta-line {
+    font-family: var(--font-mono);
+    font-size: 12px;
     line-height: 20px;
     color: var(--ink-72);
   }
 
-  .footer-group__link:hover {
+  .footer-meta-link:hover {
     color: var(--ink-900);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
-  .footer-bottom {
-    margin-top: var(--s-12);
-    padding-top: var(--s-6);
-    border-top: 1px solid var(--line);
+  .footer-chips {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
     gap: var(--s-2);
   }
 
-  .footer-copy {
+  @media (min-width: 640px) {
+    .footer-chips {
+      flex-direction: column;
+      align-items: flex-end;
+    }
+  }
+
+  .footer-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 96px;
+    padding: var(--s-2) var(--s-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background-color: var(--surface-50);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    color: var(--ink-900);
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .footer-chip:hover {
+    opacity: 0.78;
+    border-color: var(--ink-900);
+  }
+
+  .footer-chip--placeholder {
+    color: var(--ink-72);
+    cursor: default;
+  }
+
+  .footer-chip--placeholder:hover {
+    opacity: 1;
+    border-color: var(--line);
+  }
+
+  /* Centered ANE wordmark */
+  .footer-wordmark-wrap {
+    margin-top: var(--s-12);
+    display: flex;
+    justify-content: center;
+  }
+
+  @media (min-width: 768px) {
+    .footer-wordmark-wrap {
+      margin-top: var(--s-16);
+      margin-bottom: var(--s-12);
+    }
+  }
+
+  .footer-wordmark-link {
+    display: block;
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+    color: var(--ink-900);
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+
+  .footer-wordmark-link:hover {
+    opacity: 0.9;
+  }
+
+  .footer-wordmark {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Bottom centered colophon */
+  .footer-bottom {
+    margin-top: var(--s-10);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--s-2);
+    text-align: center;
+  }
+
+  .footer-colophon {
     font-size: 12px;
     line-height: 16px;
     color: var(--ink-72);
-  }
-
-  .footer-copy-link:hover {
-    color: var(--ink-900);
   }
 </style>

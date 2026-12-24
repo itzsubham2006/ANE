@@ -1,5 +1,6 @@
 ---
 import { SITE } from '../content/site';
+import LiquidGlassClock from './LiquidGlassClock.astro';
 ---
 
 <section class="hero">
@@ -12,34 +13,42 @@ import { SITE } from '../content/site';
       <p class="mono-meta">{SITE.statusBadge}</p>
     </div>
 
-    <h1 class="h-hero">
-      {SITE.hero.headlineLead}{' '}
-      <span class="text-accent">{SITE.hero.headlineAccent}</span>
-    </h1>
+    <div class="hero__row">
+      <h1 class="h-hero hero__title">
+        {SITE.hero.headlineLead}{' '}
+        <span class="text-accent">{SITE.hero.headlineAccent}</span>
+      </h1>
 
-    <p class="lead hero__lead">
-      {SITE.hero.paragraph}
-    </p>
-
-    <div class="hero__actions">
-      <a href="/contact" class="btn btn--primary btn--md" data-open-contact>
-        {SITE.hero.primaryCta}
-      </a>
-      <a href={SITE.hero.secondaryCta.href} class="btn btn--secondary btn--md">
-        {SITE.hero.secondaryCta.label}
-      </a>
+      <div class="hero__clock">
+        <LiquidGlassClock accent="#fa7319" background="transparent" timeMode="current" />
+      </div>
     </div>
 
-    <p class="mono-meta hero__origin">
-      {SITE.hero.originLine}
-    </p>
+    <div class="hero__body">
+      <p class="lead hero__lead">{SITE.hero.paragraph}</p>
+      <div class="hero__actions">
+        <a href="/contact" class="btn btn--primary btn--md" data-open-contact>
+          {SITE.hero.primaryCta}
+        </a>
+        <a href={SITE.hero.secondaryCta.href} class="btn btn--secondary btn--md">
+          {SITE.hero.secondaryCta.label}
+        </a>
+      </div>
+      <p class="mono-meta hero__origin">{SITE.hero.originLine}</p>
+    </div>
   </div>
 </section>
 
 <style>
   .hero__inner {
-    padding-top: var(--s-24);
+    padding-top: var(--s-16);
     padding-bottom: var(--s-16);
+  }
+
+  @media (min-width: 768px) {
+    .hero__inner {
+      padding-top: var(--s-24);
+    }
   }
 
   .hero__status {
@@ -49,16 +58,62 @@ import { SITE } from '../content/site';
     margin-bottom: var(--s-6);
   }
 
-  .hero__lead {
+  .hero__row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+  }
+
+  @media (min-width: 640px) {
+    .hero__row {
+      gap: var(--s-6);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero__row {
+      gap: var(--s-12);
+    }
+  }
+
+  .hero__title {
+    flex: 1 1 0%;
+    min-width: 0;
+    font-size: clamp(24px, 6.2vw, 92px);
+    line-height: 1.04;
+    overflow-wrap: break-word;
+  }
+
+  .hero__clock {
+    flex: 0 0 auto;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .hero__body {
     margin-top: var(--s-6);
+  }
+
+  .hero__lead {
     max-width: 672px;
   }
 
   .hero__actions {
-    margin-top: var(--s-10);
+    margin-top: var(--s-8);
     display: flex;
     flex-wrap: wrap;
     gap: var(--s-3);
+  }
+
+  @media (min-width: 768px) {
+    .hero__actions {
+      margin-top: var(--s-10);
+    }
   }
 
   .hero__origin {
