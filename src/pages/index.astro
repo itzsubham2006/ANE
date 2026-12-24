@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroStage from '../components/HeroStage.astro';
 import Footer from '../components/Footer.astro';
-import { FaqAccordion } from '../components/FaqAccordion';
+import FaqSection from '../components/FaqSection.astro';
 import { SITE } from '../content/site';
 import { SERVICES } from '../content/services';
 ---
@@ -48,7 +48,7 @@ import { SERVICES } from '../content/services';
           </p>
         </div>
 
-        <FaqAccordion client:visible items={SITE.faqs} />
+        <FaqSection items={SITE.faqs} />
       </div>
     </section>
   </main>
