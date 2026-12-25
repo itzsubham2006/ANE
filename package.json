@@ -4,24 +4,24 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro check && astro build",
-    "preview": "astro preview"
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
   },
   "dependencies": {
-    "@astrojs/react": "^7.0.1",
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2",
-    "astro": "^5.17.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-router-dom": "^7.1.5",
     "three": "^0.188.0"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.6",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.188.0",
-    "typescript": "^5.7.3"
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11"
   }
 }

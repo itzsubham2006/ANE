@@ -1,12 +1,12 @@
-/* ANE Warm Paper Theme — #efece6, #141414, Schibsted Grotesk, IBM Plex Mono, --brand conic gradient */
+/* ANE Minimalist Theme — #F5F5F2, #171717, Schibsted Grotesk, IBM Plex Mono, --brand conic gradient */
 :root {
   /* Core palette */
-  --paper: #efece6;
-  --ink: #141414;
-  --ink-dim: #E04A3A;
-  --ink-body: rgba(20, 20, 20, 0.78);
-  --grid: rgba(20, 20, 20, 0.09);
-  --grid-strong: rgba(20, 20, 20, 0.24);
+  --paper: #ffffff;
+  --ink: #171717;
+  --ink-dim: #52524E;
+  --ink-body: rgba(23, 23, 23, 0.78);
+  --grid: rgba(23, 23, 23, 0.09);
+  --grid-strong: rgba(23, 23, 23, 0.22);
   --white: #ffffff;
   --brand: conic-gradient(
     from 200deg,
@@ -28,12 +28,12 @@
   --ink-800: var(--ink-body);
   --ink-accent: var(--ink);
   --ink-80: var(--ink-body);
-  --ink-72: rgba(20, 20, 20, 0.68);
+  --ink-72: rgba(23, 23, 23, 0.68);
   --line: var(--grid);
   --line-strong: var(--grid-strong);
-  --surface-50: #e7e3db;
+  --surface-50: #f6f6f6;
   --tint: var(--surface-50);
-  --tint-hover: #dfdad0;
+  --tint-hover: #eeeeee;
 
   /* Typography */
   --font-sans: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
@@ -55,10 +55,14 @@
   --s-24: 96px;
 
   /* Layout */
-  --container-max: 1400px;
+  --container-max: 1320px;
 
-  /* Square corners, flat surfaces */
-  --radius: 0px;
+  /* Editorial rounded corners & minimal shadows */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgba(23, 23, 23, 0.04);
+  --shadow-md: 0 12px 32px rgba(23, 23, 23, 0.06);
 
   /* Motion */
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
@@ -81,6 +85,13 @@ html {
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
   background-color: var(--paper);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -96,6 +107,8 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 main {
@@ -135,16 +148,13 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--brand-pink);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
-/* Three 1px vertical background guides at 17%, 50%, 83% */
+/* Three 1px vertical background guides hidden for clean editorial canvas */
 .guides {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
+  display: none;
 }
 
 .guide {
@@ -222,38 +232,38 @@ button {
 }
 
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 16px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   color: var(--ink-dim);
 }
 
 .mono-meta {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 16px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
   color: var(--ink-72);
 }
 
 .h-hero {
   font-family: var(--font-sans);
-  font-size: clamp(42px, 5.25vw, 92px);
-  line-height: 1.02;
-  font-weight: 400;
+  font-size: clamp(40px, 5vw, 76px);
+  line-height: 1.05;
+  font-weight: 500;
   letter-spacing: -0.03em;
   color: var(--ink);
 }
 
 .h-section {
   font-family: var(--font-sans);
-  font-size: clamp(28px, 3.6vw, 48px);
-  line-height: 1.08;
-  font-weight: 400;
-  letter-spacing: -0.03em;
+  font-size: clamp(28px, 3.4vw, 46px);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.025em;
   text-wrap: balance;
   color: var(--ink);
 }
@@ -298,49 +308,23 @@ button {
   text-decoration-color: var(--brand-pink);
 }
 
-/* Corner brackets helper (flat, no shadows) */
+/* Clean editorial card surface (HUD corner brackets removed) */
 .brackets {
   position: relative;
+  border-radius: var(--radius);
 }
 
-.brackets::before,
-.brackets::after {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  pointer-events: none;
-  background:
-    linear-gradient(var(--ink), var(--ink)) 0 0 / 8px 1px no-repeat,
-    linear-gradient(var(--ink), var(--ink)) 0 0 / 1px 8px no-repeat,
-    linear-gradient(var(--ink), var(--ink)) 100% 0 / 8px 1px no-repeat,
-    linear-gradient(var(--ink), var(--ink)) 100% 0 / 1px 8px no-repeat,
-    linear-gradient(var(--ink), var(--ink)) 0 100% / 8px 1px no-repeat,
-    linear-gradient(var(--ink), var(--ink)) 0 100% / 1px 8px no-repeat,
-    linear-gradient(var(--ink), var(--ink)) 100% 100% / 8px 1px no-repeat,
-    linear-gradient(var(--ink), var(--ink)) 100% 100% / 1px 8px no-repeat;
-}
-
-/* Exact headline box spec from brief */
 .headline-box {
-  display: table;
-  padding: 0 12px;
-  border: 2px solid transparent;
-  background:
-    linear-gradient(#efece6, #efece6) padding-box,
-    var(--brand) border-box;
+  display: block;
 }
 
-.headline-box:first-child {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
-}
-
-/* Square indicator pips */
+/* Subtle circular indicator dots */
 .pip {
   display: inline-block;
   flex-shrink: 0;
   width: var(--s-2);
   height: var(--s-2);
-  border-radius: 0;
+  border-radius: 50%;
   background-color: var(--ink);
 }
 
@@ -350,21 +334,20 @@ button {
 }
 
 .pip--secondary {
-  background: var(--brand);
+  background: var(--ink-dim);
 }
 
-/* Buttons — flat, square, 1px outlines, zero soft shadows */
+/* Buttons — clean editorial pills */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-mono);
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.01em;
   white-space: nowrap;
-  border-radius: 0;
-  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  border-radius: var(--radius-pill);
+  transition: background-color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
 
 .btn:hover {
