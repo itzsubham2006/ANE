@@ -1,13 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { SITE } from '../data/common';
+import { Icon } from './Icons';
 
 interface HeaderProps {
   onOpenContact: () => void;
+  floating?: boolean;
+  playing?: boolean;
+  onToggleMotion?: () => void;
 }
 
-export default function Header({ onOpenContact }: HeaderProps) {
+export default function Header({ onOpenContact, floating = false, playing, onToggleMotion }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -17,7 +22,10 @@ export default function Header({ onOpenContact }: HeaderProps) {
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -25,87 +33,130 @@ export default function Header({ onOpenContact }: HeaderProps) {
 
   return (
     <>
-      <header className="site-header">
-        <div className="nav-bar">
-          <div className="nav-inner">
-            <Link to="/" className="nav-brand" aria-label={`${SITE.name} — ${SITE.fullName}`}>
-              <span className="brand-mark" aria-hidden="true">
-                <picture className="brand-pic">
-                  <source srcSet="/brand/ane-symbol.avif" type="image/avif" />
-                  <img
-                    src="/brand/ane-symbol.webp"
-                    alt=""
-                    width={24}
-                    height={18}
-                    decoding="async"
-                    className="brand-img"
-                  />
-                </picture>
-              </span>
-              <span className="brand-word">{SITE.name}</span>
-            </Link>
+      <header className={`fg-header${floating ? ' fg-header--floating' : ''}`}>
+        <div className="fg-header__inner">
+          <Link to="/" className="fg-brand" aria-label={`${SITE.name} — ${SITE.fullName}, home`}>
+            <picture className="fg-brand__pic" aria-hidden="true">
+              <source srcSet="/brand/ane-logo.avif" type="image/avif" />
+              <img
+                src="/brand/ane-logo.webp"
+                alt=""
+                width={36}
+                height={36}
+                decoding="async"
+                className="fg-brand__img"
+              />
+            </picture>
+            <span className="fg-brand__word">
+              {SITE.name}
+              <span>.</span>
+            </span>
+          </Link>
 
-            <nav className="nav-links" aria-label="Main">
-              {SITE.nav.links.map((link) => (
+          <nav className="fg-nav" aria-label="Main navigation">
+            {SITE.nav.links.map((link) => {
+              const active = pathname === link.href;
+              return (
                 <Link
                   key={link.href}
                   to={link.href}
-                  className={`nav-link${pathname === link.href ? ' is-active' : ''}`}
+                  aria-current={active ? 'page' : undefined}
+                  className={`fg-nav__link${active ? ' is-active' : ''}`}
                 >
                   {link.label}
                 </Link>
-              ))}
-            </nav>
+              );
+            })}
+          </nav>
 
-            <div className="nav-actions">
-              <button type="button" className="nav-cta" onClick={onOpenContact}>
-                {SITE.nav.ctaLabel}
-              </button>
+          <div className="fg-header__actions">
+            <button
+              type="button"
+              className="fg-btn fg-btn--primary fg-header__cta"
+              aria-haspopup="dialog"
+              onClick={() => {
+                setMenuOpen(false);
+                onOpenContact();
+              }}
+            >
+              <span>{SITE.nav.ctaLabel}</span>
+              <Icon name="diagonal" size={16} className="fg-header__cta-icon" />
+            </button>
+
+            {onToggleMotion && (
               <button
                 type="button"
-                className="nav-toggle"
-                aria-expanded={menuOpen}
-                aria-controls="mobileMenu"
-                onClick={() => setMenuOpen((v) => !v)}
+                className="fg-icon-pill fg-header__motion"
+                aria-label={playing ? 'Pause motion' : 'Resume motion'}
+                title={playing ? 'Pause motion' : 'Resume motion'}
+                onClick={onToggleMotion}
               >
-                {menuOpen ? 'Close' : 'Menu'}
+                <Icon name={playing ? 'pause' : 'play'} size={18} />
               </button>
-            </div>
+            )}
+
+            <button
+              ref={toggleRef}
+              type="button"
+              className="fg-icon-pill fg-header__toggle"
+              aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+              aria-expanded={menuOpen}
+              aria-controls="mobileMenu"
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              <Icon name={menuOpen ? 'close' : 'menu'} size={22} />
+            </button>
           </div>
         </div>
       </header>
 
       {menuOpen && (
-        <div id="mobileMenu" className="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
-          <div className="mobile-menu__panel">
-            <div className="mobile-menu__top">
-              <Link to="/" className="nav-brand" onClick={() => setMenuOpen(false)}>
-                <span className="brand-mark" aria-hidden="true">
-                  <picture className="brand-pic">
-                    <source srcSet="/brand/ane-symbol.avif" type="image/avif" />
-                    <img
-                      src="/brand/ane-symbol.webp"
-                      alt=""
-                      width={24}
-                      height={18}
-                      decoding="async"
-                      className="brand-img"
-                    />
-                  </picture>
+        <div
+          id="mobileMenu"
+          className="fg-drawer-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setMenuOpen(false);
+          }}
+        >
+          <div className="fg-drawer">
+            <div className="fg-drawer__top">
+              <Link to="/" className="fg-brand" onClick={() => setMenuOpen(false)}>
+                <picture className="fg-brand__pic" aria-hidden="true">
+                  <source srcSet="/brand/ane-logo.avif" type="image/avif" />
+                  <img
+                    src="/brand/ane-logo.webp"
+                    alt=""
+                    width={36}
+                    height={36}
+                    decoding="async"
+                    className="fg-brand__img"
+                  />
+                </picture>
+                <span className="fg-brand__word">
+                  {SITE.name}
+                  <span>.</span>
                 </span>
-                <span className="brand-word">{SITE.name}</span>
               </Link>
-              <button type="button" className="nav-toggle" onClick={() => setMenuOpen(false)}>
-                Close
+              <button
+                type="button"
+                className="fg-icon-pill"
+                aria-label="Close navigation"
+                onClick={() => setMenuOpen(false)}
+              >
+                <Icon name="close" size={22} />
               </button>
             </div>
 
-            <nav className="mobile-menu__nav" aria-label="Mobile">
+            <nav className="fg-drawer__nav" aria-label="Mobile navigation">
               {SITE.nav.links.map((link) => (
                 <Link
                   key={link.href}
                   to={link.href}
-                  className="mobile-link"
+                  aria-current={pathname === link.href ? 'page' : undefined}
+                  className={`fg-drawer__link${pathname === link.href ? ' is-active' : ''}`}
                   onClick={() => setMenuOpen(false)}
                 >
                   {link.label}
@@ -113,16 +164,17 @@ export default function Header({ onOpenContact }: HeaderProps) {
               ))}
             </nav>
 
-            <div className="mobile-menu__cta">
+            <div className="fg-drawer__foot">
               <button
                 type="button"
-                className="nav-cta"
+                className="fg-btn fg-btn--primary fg-btn--lg fg-drawer__cta"
                 onClick={() => {
                   setMenuOpen(false);
                   onOpenContact();
                 }}
               >
-                {SITE.nav.ctaLabel}
+                <span>{SITE.nav.ctaLabel}</span>
+                <Icon name="diagonal" size={16} />
               </button>
             </div>
           </div>
@@ -131,4 +183,3 @@ export default function Header({ onOpenContact }: HeaderProps) {
     </>
   );
 }
-

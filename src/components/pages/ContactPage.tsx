@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { SITE } from '../../data/common';
 import { SERVICES } from '../../data/serviceData';
+import { Icon } from '../Icons';
 
 const BUDGET_OPTIONS = [
   'Under ₹15K / $200',
@@ -151,38 +152,39 @@ export default function ContactPage() {
   };
 
   return (
-    <section className="container contact-page">
+    <section className="fg-container fg-contact">
       {/* 1. Top Heading */}
-      <div className="contact-hero">
-        <p className="eyebrow">Reach Out to Us</p>
-        <h1 className="h-hero contact-page__title">Contact Us</h1>
-        <p className="lead contact-page__lead">{SITE.contact.pageIntro}</p>
+      <div className="fg-contact__hero">
+        <p className="fg-eyebrow-pill">
+          <span className="fg-eyebrow-dot" aria-hidden="true" />
+          Reach Out to Us
+        </p>
+        <h1 className="fg-contact__title">Contact Us</h1>
+        <p className="fg-lead fg-contact__lead">{SITE.contact.pageIntro}</p>
       </div>
 
       {/* 2. Quick Connect Dark Banner */}
-      <div className="contact-banner">
-        <div className="contact-banner__left">
-          <span className="contact-banner__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-            </svg>
+      <div className="fg-contact-banner">
+        <div className="fg-contact-banner__left">
+          <span className="fg-contact-banner__icon" aria-hidden="true">
+            <Icon name="phone" size={22} />
           </span>
           <div>
-            <h2 className="contact-banner__title">Direct Studio Consultation Line</h2>
-            <p className="contact-banner__sub">
+            <h2 className="fg-contact-banner__title">Direct Studio Consultation Line</h2>
+            <p className="fg-contact-banner__sub">
               Fast scoping for 3D modeling, SaaS platforms, AI automation, and custom software.
             </p>
           </div>
         </div>
-        <div className="contact-banner__actions">
-          <a href={SITE.contact.phoneHref} className="btn btn--md contact-banner__btn-light">
+        <div className="fg-contact-banner__actions">
+          <a href={SITE.contact.phoneHref} className="fg-btn fg-contact-banner__btn-lime">
             Call {SITE.contact.phoneDisplay}
           </a>
           <a
             href={SITE.contact.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn--md contact-banner__btn-outline"
+            className="fg-btn fg-contact-banner__btn-outline"
           >
             WhatsApp Chat
           </a>
@@ -190,30 +192,25 @@ export default function ContactPage() {
       </div>
 
       {/* 3. 4 Info Cards Row */}
-      <div className="contact-cards-row">
-        <article className="contact-info-card">
-          <span className="contact-info-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
+      <div className="fg-contact-cards">
+        <article className="fg-info-card">
+          <span className="fg-info-card__icon" aria-hidden="true">
+            <Icon name="pin" size={20} />
           </span>
-          <h3 className="contact-info-card__title">Our Address</h3>
-          <p className="body-sm">
+          <h3 className="fg-info-card__title">Our Address</h3>
+          <p className="fg-info-card__text">
             {SITE.location.landmark},<br />
             {SITE.location.city}, {SITE.location.state} {SITE.location.postalCode}
           </p>
         </article>
 
-        <article className="contact-info-card">
-          <span className="contact-info-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-            </svg>
+        <article className="fg-info-card">
+          <span className="fg-info-card__icon" aria-hidden="true">
+            <Icon name="phone" size={20} />
           </span>
-          <h3 className="contact-info-card__title">Phone</h3>
-          <p className="body-sm">
-            <a href={SITE.contact.phoneHref} className="inline-link">
+          <h3 className="fg-info-card__title">Phone</h3>
+          <p className="fg-info-card__text">
+            <a href={SITE.contact.phoneHref} className="fg-inline-link">
               {SITE.contact.phoneDisplay}
             </a>
             <br />
@@ -221,33 +218,27 @@ export default function ContactPage() {
           </p>
         </article>
 
-        <article className="contact-info-card">
-          <span className="contact-info-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <rect x="2" y="4" width="20" height="16" rx="2" />
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-            </svg>
+        <article className="fg-info-card">
+          <span className="fg-info-card__icon" aria-hidden="true">
+            <Icon name="mail" size={20} />
           </span>
-          <h3 className="contact-info-card__title">Email</h3>
-          <p className="body-sm">
-            <a href={SITE.contact.emailHref} className="inline-link">
+          <h3 className="fg-info-card__title">Email</h3>
+          <p className="fg-info-card__text">
+            <a href={SITE.contact.emailHref} className="fg-inline-link">
               {SITE.contact.emailDisplay}
             </a>
           </p>
-          <button type="button" className="contact-copy-mini" onClick={handleCopyEmail}>
+          <button type="button" className="fg-copy-btn" onClick={handleCopyEmail}>
             {copiedEmail ? 'Copied!' : 'Copy email'}
           </button>
         </article>
 
-        <article className="contact-info-card">
-          <span className="contact-info-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <circle cx="12" cy="12" r="10" />
-              <polyline points="12 6 12 12 16 14" />
-            </svg>
+        <article className="fg-info-card">
+          <span className="fg-info-card__icon" aria-hidden="true">
+            <Icon name="clock" size={20} />
           </span>
-          <h3 className="contact-info-card__title">Hours</h3>
-          <p className="body-sm">
+          <h3 className="fg-info-card__title">Hours</h3>
+          <p className="fg-info-card__text">
             Mon–Sat: 9:30 AM – 7:00 PM
             <br />
             Remote Delivery: Global
@@ -255,21 +246,21 @@ export default function ContactPage() {
         </article>
       </div>
 
-      {/* 4. 2-Column Inquiry Form + Map & Follow Updates */}
-      <div className="contact-page__grid">
+      {/* 4. 2-Column Inquiry Form + Direct Requirements, Map & Follow Our Updates */}
+      <div className="fg-contact__grid">
         {/* Left: Send us an Inquiry */}
-        <div className="contact-form-wrap">
-          <div className="contact-form-head">
-            <h2 className="contact-form-head__title">Send us an Inquiry</h2>
-            <p className="body-sm">
+        <div className="fg-form-card">
+          <div className="fg-form-card__head">
+            <h2 className="fg-form-card__title">Send us an Inquiry</h2>
+            <p className="fg-form-card__sub">
               Fill out the form below and our team will get back to you within 24 hours.
             </p>
           </div>
 
-          <form className="contact-form" onSubmit={handleSubmit} noValidate>
-            <div className="form-row">
-              <div className="form-field">
-                <label htmlFor="cfName" className="form-label">
+          <form className="fg-form" onSubmit={handleSubmit} noValidate>
+            <div className="fg-form__row">
+              <div className="fg-field">
+                <label htmlFor="cfName" className="fg-field__label">
                   Full Name *
                 </label>
                 <input
@@ -278,16 +269,14 @@ export default function ContactPage() {
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className={`form-input${errors.name ? ' is-error' : ''}`}
+                  className={`fg-input${errors.name ? ' is-error' : ''}`}
                   placeholder="Enter your name"
                 />
-                {errors.name && (
-                  <p className="form-error">Please enter at least 2 characters.</p>
-                )}
+                {errors.name && <p className="fg-field__error">Please enter at least 2 characters.</p>}
               </div>
 
-              <div className="form-field">
-                <label htmlFor="cfPhone" className="form-label">
+              <div className="fg-field">
+                <label htmlFor="cfPhone" className="fg-field__label">
                   Phone Number
                 </label>
                 <input
@@ -296,14 +285,14 @@ export default function ContactPage() {
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="form-input"
+                  className="fg-input"
                   placeholder="+91 00000 00000"
                 />
               </div>
             </div>
 
-            <div className="form-field">
-              <label htmlFor="cfEmail" className="form-label">
+            <div className="fg-field">
+              <label htmlFor="cfEmail" className="fg-field__label">
                 Email Address (Optional)
               </label>
               <input
@@ -312,15 +301,15 @@ export default function ContactPage() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className={`form-input${errors.email ? ' is-error' : ''}`}
+                className={`fg-input${errors.email ? ' is-error' : ''}`}
                 placeholder="example@email.com"
               />
-              {errors.email && <p className="form-error">Please enter a valid email address.</p>}
+              {errors.email && <p className="fg-field__error">Please enter a valid email address.</p>}
             </div>
 
-            <div className="form-field">
-              <span className="form-label">Services Needed (Select one or more)</span>
-              <div className="form-chips" role="group" aria-label="Services needed">
+            <div className="fg-field">
+              <span className="fg-field__label">Services Needed (Select one or more)</span>
+              <div className="fg-chips" role="group" aria-label="Services needed">
                 {SERVICES.map((s) => {
                   const active = selectedServices.includes(s.shortTitle);
                   return (
@@ -328,7 +317,7 @@ export default function ContactPage() {
                       key={s.slug}
                       type="button"
                       aria-pressed={active}
-                      className={`form-chip${active ? ' is-active' : ''}`}
+                      className={`fg-chip${active ? ' is-active' : ''}`}
                       onClick={() => toggleService(s.shortTitle)}
                     >
                       {s.shortTitle}
@@ -338,7 +327,7 @@ export default function ContactPage() {
                 <button
                   type="button"
                   aria-pressed={isOtherSelected}
-                  className={`form-chip${isOtherSelected ? ' is-active' : ''}`}
+                  className={`fg-chip${isOtherSelected ? ' is-active' : ''}`}
                   onClick={() => toggleService('Other')}
                 >
                   Other
@@ -346,10 +335,9 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Conditional Input Box when "Other" is chosen */}
             {isOtherSelected && (
-              <div className="form-field form-other-box">
-                <label htmlFor="cfOtherService" className="form-label">
+              <div className="fg-field fg-other-box">
+                <label htmlFor="cfOtherService" className="fg-field__label">
                   Specify Other Service / Requirement *
                 </label>
                 <input
@@ -358,19 +346,19 @@ export default function ContactPage() {
                   type="text"
                   value={otherService}
                   onChange={(e) => setOtherService(e.target.value)}
-                  className={`form-input${errors.other ? ' is-error' : ''}`}
+                  className={`fg-input${errors.other ? ' is-error' : ''}`}
                   placeholder="Describe the custom service or solution you need..."
                   autoFocus
                 />
                 {errors.other && (
-                  <p className="form-error">Please describe your custom requirement.</p>
+                  <p className="fg-field__error">Please describe your custom requirement.</p>
                 )}
               </div>
             )}
 
-            <div className="form-field">
-              <span className="form-label">Estimated Budget</span>
-              <div className="form-chips" role="radiogroup" aria-label="Estimated budget">
+            <div className="fg-field">
+              <span className="fg-field__label">Estimated Budget</span>
+              <div className="fg-chips" role="radiogroup" aria-label="Estimated budget">
                 {BUDGET_OPTIONS.map((opt) => {
                   const active = budget === opt;
                   return (
@@ -379,7 +367,7 @@ export default function ContactPage() {
                       type="button"
                       role="radio"
                       aria-checked={active}
-                      className={`form-chip${active ? ' is-active' : ''}`}
+                      className={`fg-chip${active ? ' is-active' : ''}`}
                       onClick={() => setBudget(opt)}
                     >
                       {opt}
@@ -389,12 +377,12 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="form-field">
-              <div className="form-label-row">
-                <label htmlFor="cfMessage" className="form-label">
+            <div className="fg-field">
+              <div className="fg-field__row">
+                <label htmlFor="cfMessage" className="fg-field__label">
                   Message / Project Details *
                 </label>
-                <span className="form-char">{message.trim().length} chars</span>
+                <span className="fg-field__count">{message.trim().length} chars</span>
               </div>
               <textarea
                 id="cfMessage"
@@ -402,26 +390,26 @@ export default function ContactPage() {
                 rows={4}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className={`form-input form-textarea${errors.message ? ' is-error' : ''}`}
+                className={`fg-input fg-input--area${errors.message ? ' is-error' : ''}`}
                 placeholder="How can we help you?"
               />
               {errors.message && (
-                <p className="form-error">Please provide at least 10 characters.</p>
+                <p className="fg-field__error">Please provide at least 10 characters.</p>
               )}
             </div>
 
-            <div className="form-actions">
+            <div className="fg-form__actions">
               <button
                 type="submit"
                 disabled={submitting}
-                className="btn btn--primary btn--lg form-submit-btn"
+                className="fg-btn fg-btn--primary fg-btn--lg fg-form__submit"
               >
                 {submitting ? 'Sending...' : 'Send Inquiry →'}
               </button>
             </div>
             {status && (
               <p
-                className={`form-status${status.type === 'error' ? ' is-error' : ' is-success'}`}
+                className={`fg-form__status${status.type === 'error' ? ' is-error' : ' is-success'}`}
                 role="status"
                 aria-live="polite"
               >
@@ -431,55 +419,47 @@ export default function ContactPage() {
           </form>
         </div>
 
-        {/* Right: Quick Requirement Box + Embedded Map + Follow Our Updates */}
-        <div className="contact-info-col">
-          <div className="contact-direct-box">
-            <p className="eyebrow">Direct Requirements</p>
-            <h3 className="contact-direct-box__title">Prefer Email or WhatsApp?</h3>
-            <p className="body-sm contact-direct-box__sub">
+        {/* Right: Direct Requirements + Embedded Map + Follow Our Updates */}
+        <div className="fg-contact-side">
+          <div className="fg-direct-card">
+            <p className="fg-direct-card__eyebrow">Direct Requirements</p>
+            <h3 className="fg-direct-card__title">Prefer Email or WhatsApp?</h3>
+            <p className="fg-direct-card__sub">
               You can also send your project requirements, files, or brief directly on email or WhatsApp.
             </p>
-            <div className="contact-direct-box__actions">
-              <a href={SITE.contact.emailHref} className="btn btn--primary btn--md contact-direct-box__btn">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
-                  <rect x="2" y="4" width="20" height="16" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
+            <div className="fg-direct-card__actions">
+              <a href={SITE.contact.emailHref} className="fg-btn fg-btn--primary fg-direct-card__btn">
+                <Icon name="mail" size={16} />
                 <span>Email Requirement</span>
               </a>
               <a
                 href={SITE.contact.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn--secondary btn--md contact-direct-box__btn"
+                className="fg-btn fg-btn--secondary fg-direct-card__btn"
               >
-                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-                  <path
-                    fill="#25D366"
-                    d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.81 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"
-                  />
-                </svg>
+                <Icon name="chat" size={16} />
                 <span>WhatsApp Requirement</span>
               </a>
             </div>
           </div>
 
-          <div className="studio-map-card">
-            <div className="studio-map-wrap studio-map-wrap--tall">
+          <div className="fg-map-card">
+            <div className="fg-map-card__frame">
               <iframe
                 title="ANE Studio Location — Kokrajhar, Assam"
                 src="https://maps.google.com/maps?q=Central+Institute+of+Technology+Kokrajhar+Assam+783370&t=&z=14&ie=UTF8&iwloc=&output=embed"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="studio-map-iframe"
+                className="fg-map-card__iframe"
               />
             </div>
-            <div className="studio-map-footer">
+            <div className="fg-map-card__foot">
               <div>
-                <p className="studio-map-footer__name">
+                <p className="fg-map-card__name">
                   {SITE.name} ({SITE.fullName})
                 </p>
-                <p className="body-sm">
+                <p className="fg-map-card__addr">
                   {SITE.location.landmark}, {SITE.location.city}, {SITE.location.state}{' '}
                   {SITE.location.postalCode}
                 </p>
@@ -488,24 +468,26 @@ export default function ContactPage() {
                 href={SITE.location.mapsQueryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn--primary btn--md"
+                className="fg-btn fg-btn--primary"
               >
                 Open in Maps →
               </a>
             </div>
           </div>
 
-          <div className="contact-follow-card">
-            <h3 className="contact-follow-card__title">Follow Our Updates</h3>
-            <p className="body-sm">Stay connected with ANE projects, launches, and digital insights.</p>
-            <div className="contact-follow-card__socials">
+          <div className="fg-follow-card">
+            <h3 className="fg-follow-card__title">Follow Our Updates</h3>
+            <p className="fg-follow-card__sub">
+              Stay connected with ANE projects, launches, and digital insights.
+            </p>
+            <div className="fg-follow-card__socials">
               {SITE.contact.socials.map((item) => (
                 <a
                   key={item.label}
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="contact-follow-btn"
+                  className="fg-social-btn"
                   aria-label={item.label}
                   title={item.label}
                 >
@@ -550,7 +532,7 @@ export default function ContactPage() {
       {/* Centered Submission Success Popup */}
       {showSuccessPopup && (
         <div
-          className="contact-modal"
+          className="fg-popup-backdrop"
           role="dialog"
           aria-modal="true"
           aria-labelledby="submitSuccessTitle"
@@ -558,21 +540,19 @@ export default function ContactPage() {
             if (e.target === e.currentTarget) setShowSuccessPopup(false);
           }}
         >
-          <div className="submit-popup__panel">
-            <span className="submit-popup__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2.4">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
+          <div className="fg-popup">
+            <span className="fg-popup__icon" aria-hidden="true">
+              <Icon name="check" size={28} />
             </span>
-            <h2 id="submitSuccessTitle" className="submit-popup__title">
+            <h2 id="submitSuccessTitle" className="fg-popup__title">
               Submitted!
             </h2>
-            <p className="body-sm submit-popup__body">
+            <p className="fg-popup__body">
               Your inquiry has been received. Our team will reach you within 24 hours.
             </p>
             <button
               type="button"
-              className="btn btn--primary btn--md submit-popup__btn"
+              className="fg-btn fg-btn--primary fg-btn--lg"
               onClick={() => setShowSuccessPopup(false)}
             >
               OK

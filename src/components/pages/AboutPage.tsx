@@ -1,276 +1,223 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ABOUT_CONTENT, CORE_AREAS, SITE, TEAM_MEMBERS } from '../../data/common';
+import { useEffect, useRef } from 'react';
+import { ABOUT_CONTENT, SITE } from '../../data/common';
+import { Icon, type IconName } from '../Icons';
+
+const DIRECTION_ITEMS: readonly {
+  title: string;
+  headline?: string;
+  copy: string;
+  area: 'tl' | 'tr' | 'bl' | 'br';
+  icon: IconName;
+}[] = [
+  {
+    title: ABOUT_CONTENT.mission.eyebrow,
+    headline: ABOUT_CONTENT.mission.title,
+    copy: ABOUT_CONTENT.mission.body,
+    area: 'tl',
+    icon: 'target',
+  },
+  {
+    title: ABOUT_CONTENT.vision.eyebrow,
+    headline: ABOUT_CONTENT.vision.title,
+    copy: ABOUT_CONTENT.vision.body,
+    area: 'tr',
+    icon: 'eye',
+  },
+  {
+    title: 'One cohesive team',
+    copy: '3D visualization, software engineering, and AI automation work together from the start. You collaborate with one team instead of coordinating separate vendors.',
+    area: 'bl',
+    icon: 'layers',
+  },
+  {
+    title: 'Rooted in Assam',
+    copy: 'Based in Kokrajhar (783370), Assam, we collaborate globally with startups and growing businesses to build software, create 3D experiences, and automate everyday workflows.',
+    area: 'br',
+    icon: 'pin',
+  },
+];
+
+const SHORTCUTS: readonly { label: string; href: string; icon: IconName; external?: boolean }[] = [
+  { label: 'Email ANE', href: SITE.contact.emailHref, icon: 'mail' },
+  { label: 'Call ANE', href: SITE.contact.phoneHref, icon: 'phone' },
+  { label: 'Chat with ANE on WhatsApp', href: SITE.contact.whatsappHref, icon: 'chat', external: true },
+];
 
 export default function AboutPage() {
-  const [slide, setSlide] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    if (paused) return;
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
-    const id = window.setInterval(() => {
-      setSlide((prev) => (prev + 1) % ABOUT_CONTENT.gallery.length);
-    }, 3200);
-    return () => window.clearInterval(id);
-  }, [paused]);
+    const prev = document.title;
+    document.title = `About ${SITE.name} | ${SITE.fullName}`;
+    headingRef.current?.focus({ preventScroll: true });
+    return () => {
+      document.title = prev;
+    };
+  }, []);
 
   return (
-    <>
-      {/* 1. Top Section: Text Left, Image Right */}
-      <section className="container about-hero">
-        <div className="about-hero-split">
-          <div className="about-hero-split__text">
-            <p className="eyebrow">{ABOUT_CONTENT.eyebrow}</p>
-            <h1 className="h-hero about-hero__title">
-              {ABOUT_CONTENT.headingLead}{' '}
-              <span className="text-muted-heading">{ABOUT_CONTENT.headingMuted}</span>
-            </h1>
-            <p className="lead about-hero__lead">{ABOUT_CONTENT.lead}</p>
-            <p className="body-sm about-split__p">{ABOUT_CONTENT.bodyOne}</p>
-            <p className="body-sm about-split__p">{ABOUT_CONTENT.bodyTwo}</p>
-            <div className="hero__actions" style={{ marginTop: '24px' }}>
-              <Link to="/services" className="btn btn--primary btn--lg">
-                Explore Our Services
-              </Link>
-              <Link to="/contact" className="btn btn--secondary btn--lg">
-                Let's Talk
-              </Link>
-            </div>
+    <div className="fg-about">
+      {/* 1. Notched Hero */}
+      <section aria-labelledby="about-title" className="fg-container fg-about-hero">
+        <div className="fg-about-hero__media-wrap">
+          <div className="fg-about-hero__bar">
+            <p className="fg-about-hero__eyebrow">
+              <span className="fg-about-hero__plus" aria-hidden="true">
+                <span>+</span>
+              </span>
+              Who we are
+            </p>
+            <ul aria-label="Contact ANE" className="fg-about-hero__shortcuts">
+              {SHORTCUTS.map(({ label, href, icon, external }) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    aria-label={label}
+                    title={label}
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noopener noreferrer' : undefined}
+                    className="fg-about-hero__shortcut"
+                  >
+                    <Icon name={icon} size={18} />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div
-            className="about-hero-split__media about-slider"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-          >
-            <div className="about-slider__viewport">
-              {ABOUT_CONTENT.gallery.map((item, idx) => (
-                <div
-                  key={item.image}
-                  className={`about-slider__slide${idx === slide ? ' is-active' : ''}`}
-                  aria-hidden={idx !== slide}
-                >
-                  <img
-                    src={item.image}
-                    alt={item.alt}
-                    width={800}
-                    height={600}
-                    loading={idx === 0 ? 'eager' : 'lazy'}
-                    decoding="async"
-                    className="about-hero-split__img"
-                  />
-                </div>
-              ))}
-            </div>
+          <svg aria-hidden="true" width="0" height="0" className="fg-clip-defs">
+            <defs>
+              <clipPath id="about-photo-shape" clipPathUnits="objectBoundingBox">
+                <path d="M .026 .15 H .847 C .88 .15 .869 0 .91 0 H .975 Q 1 0 1 .065 V .68 Q 1 .744 .974 .744 H .804 Q .777 .744 .777 .823 V .932 Q .777 1 .75 1 H .103 Q .074 1 .074 .93 V .515 Q .074 .477 .052 .477 H .027 Q 0 .477 0 .412 V .212 Q 0 .15 .026 .15 Z" />
+              </clipPath>
+            </defs>
+          </svg>
 
-            <div className="about-slider__bar">
-              <span className="about-slider__caption">
-                {ABOUT_CONTENT.gallery[slide].caption}
-              </span>
-              <div className="about-slider__controls">
-                <div className="about-slider__dots" role="tablist" aria-label="About gallery">
-                  {ABOUT_CONTENT.gallery.map((item, idx) => (
-                    <button
-                      key={item.image}
-                      type="button"
-                      role="tab"
-                      aria-selected={idx === slide}
-                      aria-label={item.caption}
-                      className={`about-slider__dot${idx === slide ? ' is-active' : ''}`}
-                      onClick={() => {
-                        setPaused(true);
-                        setSlide(idx);
-                      }}
-                    />
-                  ))}
-                </div>
-                <div className="about-slider__arrows">
-                  <button
-                    type="button"
-                    className="about-slider__arrow"
-                    aria-label="Previous image"
-                    onClick={() => {
-                      setPaused(true);
-                      setSlide(
-                        (prev) => (prev - 1 + ABOUT_CONTENT.gallery.length) % ABOUT_CONTENT.gallery.length,
-                      );
-                    }}
-                  >
-                    ←
-                  </button>
-                  <button
-                    type="button"
-                    className="about-slider__arrow"
-                    aria-label="Next image"
-                    onClick={() => {
-                      setPaused(true);
-                      setSlide((prev) => (prev + 1) % ABOUT_CONTENT.gallery.length);
-                    }}
-                  >
-                    →
-                  </button>
-                </div>
-              </div>
-            </div>
+          <figure className="fg-about-hero__figure">
+            <span aria-hidden="true" className="fg-about-hero__watermark">
+              ANE.
+            </span>
+            <picture>
+              <source srcSet="/images/studio-logo-design.avif" type="image/avif" />
+              <img
+                src="/images/studio-logo-design.webp"
+                alt="Hands sketching logo ideas at a desk with swatches and a laptop"
+                width={1080}
+                height={810}
+                fetchPriority="high"
+                decoding="async"
+                className="fg-about-hero__img"
+              />
+            </picture>
+          </figure>
+        </div>
+
+        <ul aria-label="ANE at a glance" className="fg-about-facts">
+          <li>
+            <strong>Based in</strong> {SITE.location.city} ({SITE.location.postalCode}), {SITE.location.state}
+          </li>
+          <li className="fg-about-facts__item">
+            <span className="fg-about-facts__diamond" aria-hidden="true" />
+            Collaborating globally
+          </li>
+          <li className="fg-about-facts__item">
+            <span className="fg-about-facts__diamond" aria-hidden="true" />
+            3D design · Software · AI automation
+          </li>
+        </ul>
+
+        <div className="fg-about-intro">
+          <h1 ref={headingRef} id="about-title" tabIndex={-1} className="fg-about-intro__title">
+            {SITE.fullName}. <span className="fg-heading-muted">Under one roof.</span>
+          </h1>
+          <div className="fg-about-intro__copy">
+            <p>
+              <strong>
+                {SITE.name} ({SITE.fullName})
+              </strong>{' '}
+              is a multi-disciplinary creative technology and digital solutions company combining 3D design, software engineering, and AI automation under one roof.
+            </p>
+            <p>{ABOUT_CONTENT.bodyOne}</p>
+            <p>{ABOUT_CONTENT.bodyTwo}</p>
           </div>
         </div>
       </section>
 
-      {/* 2. Mission & Vision */}
-      <section className="section-rule">
-        <div className="container section-pad">
-          <div className="about-mv-head">
-            <p className="eyebrow">Purpose &amp; Direction</p>
-            <h2 className="h-section about-mv-head__title">
-              Mission &amp; <span className="text-muted-heading">Vision.</span>
+      {/* 2. Mission & Vision (3-column framed globe layout) */}
+      <section aria-labelledby="direction-title" className="fg-direction">
+        <div className="fg-container fg-direction__inner">
+          <div className="fg-direction__head">
+            <p className="fg-direction__eyebrow">Purpose &amp; Direction</p>
+            <h2 id="direction-title" className="fg-direction__title">
+              Mission &amp; Vision.
             </h2>
+            <p className="fg-lead">
+              We bring creative direction and engineering together so ambitious teams can take an idea from first sketch to launch.
+            </p>
           </div>
 
-          <div className="about-mv-grid">
-            <article className="about-mv-card">
-              <div className="why-card__top">
-                <span className="eyebrow">{ABOUT_CONTENT.mission.eyebrow}</span>
-                <span className="pip" aria-hidden="true" />
+          <div className="fg-direction__grid">
+            <figure className="fg-direction__frame">
+              <span aria-hidden="true" className="fg-direction__pin" />
+              <span aria-hidden="true" className="fg-direction__ring" />
+              <div className="fg-direction__stage">
+                <span aria-hidden="true" className="fg-direction__watermark">
+                  ANE.
+                </span>
+                <picture>
+                  <source srcSet="/images/terra-dusk.avif" type="image/avif" />
+                  <img
+                    src="/images/terra-dusk.webp"
+                    alt="Earth at dusk, with India near the center and city lights visible on the night side"
+                    width={768}
+                    height={768}
+                    loading="lazy"
+                    decoding="async"
+                    className="fg-direction__img"
+                  />
+                </picture>
               </div>
-              <h3 className="about-mv-card__title">{ABOUT_CONTENT.mission.title}</h3>
-              <p className="body-sm about-mv-card__body">{ABOUT_CONTENT.mission.body}</p>
-            </article>
+            </figure>
 
-            <article className="about-mv-card">
-              <div className="why-card__top">
-                <span className="eyebrow">{ABOUT_CONTENT.vision.eyebrow}</span>
-                <span className="pip pip--secondary" aria-hidden="true" />
-              </div>
-              <h3 className="about-mv-card__title">{ABOUT_CONTENT.vision.title}</h3>
-              <p className="body-sm about-mv-card__body">{ABOUT_CONTENT.vision.body}</p>
-            </article>
+            {DIRECTION_ITEMS.map(({ title, headline, copy, area, icon }) => (
+              <article key={title} className={`fg-direction__card fg-direction__card--${area}`}>
+                <div className="fg-direction__card-head">
+                  <span className="fg-direction__icon">
+                    <Icon name={icon} size={24} />
+                  </span>
+                  <h3 className="fg-direction__card-title">{title}</h3>
+                </div>
+                <p className="fg-direction__card-copy">
+                  {headline && (
+                    <>
+                      <strong>{headline}</strong>{' '}
+                    </>
+                  )}
+                  {copy}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
       {/* 3. Message from ANE */}
-      <section className="section-rule">
-        <div className="container section-pad">
-          <div className="about-message-card">
-            <p className="eyebrow">{ABOUT_CONTENT.message.eyebrow}</p>
-            <h2 className="h-section about-message-card__headline">
-              {ABOUT_CONTENT.message.headline}
-            </h2>
-            <div className="about-message-card__body">
-              {ABOUT_CONTENT.message.paragraphs.map((p) => (
-                <p key={p} className="lead about-message-card__p">
-                  {p}
-                </p>
-              ))}
-            </div>
-            <p className="about-message-card__sign">{ABOUT_CONTENT.message.signOff}</p>
+      <section aria-labelledby="team-message-title" className="fg-container fg-message">
+        <h2 id="team-message-title" className="fg-message__eyebrow">
+          {ABOUT_CONTENT.message.eyebrow}
+        </h2>
+        <blockquote className="fg-message__quote">
+          <p className="fg-message__headline">
+            Different Possibilities. One Shared Direction.
+          </p>
+          <div className="fg-message__body">
+            {ABOUT_CONTENT.message.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
           </div>
-        </div>
+          <p className="fg-message__sign">{ABOUT_CONTENT.message.signOff}</p>
+        </blockquote>
       </section>
-
-      {/* 4. Meet Our Team (Rendered in loop from TEAM_MEMBERS in common.ts) */}
-      <section id="team" className="section-rule">
-        <div className="container section-pad">
-          <div className="team-head">
-            <span className="team-head__accent" aria-hidden="true" />
-            <h2 className="h-section team-head__title">
-              Meet Our <span className="text-muted-heading">Team</span>
-            </h2>
-            <p className="body-sm team-head__sub">The talented individuals behind ANE</p>
-          </div>
-
-          <div className="team-grid">
-            {TEAM_MEMBERS.map((member) => {
-              const initials = member.name
-                .split(' ')
-                .map((w) => w[0])
-                .slice(0, 2)
-                .join('')
-                .toUpperCase();
-
-              return (
-                <article key={member.id} className="team-card">
-                  <div className="team-avatar">
-                    {member.avatar ? (
-                      <img
-                        src={member.avatar}
-                        alt={member.name}
-                        width={84}
-                        height={84}
-                        loading="lazy"
-                        className="team-avatar__img"
-                      />
-                    ) : (
-                      <span className="team-avatar__initials" aria-hidden="true">
-                        {initials}
-                      </span>
-                    )}
-                  </div>
-
-                  <h3 className="team-card__name">{member.name}</h3>
-                  <p className="team-card__role">{member.role}</p>
-                  <p className="body-sm team-card__bio">{member.bio}</p>
-
-                  <div className="team-socials">
-                    {member.linkedin && (
-                      <a
-                        href={member.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="team-social-btn"
-                        aria-label={`${member.name} on LinkedIn`}
-                      >
-                        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-                          <path
-                            fill="currentColor"
-                            d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"
-                          />
-                        </svg>
-                      </a>
-                    )}
-                    {member.github && (
-                      <a
-                        href={member.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="team-social-btn"
-                        aria-label={`${member.name} on GitHub`}
-                      >
-                        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-                          <path
-                            fill="currentColor"
-                            d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.48 0-.24-.01-1.03-.01-1.87-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"
-                          />
-                        </svg>
-                      </a>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Core Business Areas */}
-      <section className="section-rule">
-        <div className="container section-pad">
-          <div className="about-areas">
-            <p className="eyebrow">7 Core Business Areas · {SITE.tagline}</p>
-            <ul className="about-areas__list about-areas__list--grid">
-              {CORE_AREAS.map((area, i) => (
-                <li key={area} className="about-areas__item">
-                  <span className="mono-meta">{String(i + 1).padStart(2, '0')}</span>
-                  <span>{area}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }
