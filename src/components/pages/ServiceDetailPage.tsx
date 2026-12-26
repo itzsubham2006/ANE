@@ -1,3 +1,4 @@
+import '@fontsource-variable/schibsted-grotesk';
 import { useEffect, useState } from 'react';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { SITE } from '../../data/common';

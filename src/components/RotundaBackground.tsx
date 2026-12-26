@@ -197,19 +197,26 @@ export default function RotundaBackground({ slides, playing }: RotundaBackground
         gl.uniform1f(uniforms.uArc, index * step);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, (facets + 1) * 2);
       });
-      if (!painted && textures.size === sources.length) {
+      if (!painted && settled >= sources.length && textures.size > 0) {
         painted = true;
         setReady(true);
       }
       if (rotating && painted) schedule();
     }
 
+    let settled = 0;
     const pending = sources.map((src) => {
       const image = new Image();
+      image.decoding = 'async';
       image.onload = () => {
+        settled += 1;
         if (lost || !image.naturalWidth) return;
         const data = loadTexture(gl, image);
         if (data) textures.set(src, data);
+        schedule();
+      };
+      image.onerror = () => {
+        settled += 1;
         schedule();
       };
       image.src = src;
@@ -258,6 +265,7 @@ export default function RotundaBackground({ slides, playing }: RotundaBackground
       canvas.removeEventListener('webglcontextrestored', onContextRestored);
       pending.forEach((image) => {
         image.onload = null;
+        image.onerror = null;
       });
       textures.forEach(({ texture }) => gl.deleteTexture(texture));
       gl.deleteBuffer(mesh);

@@ -1,3 +1,4 @@
+import '@fontsource-variable/schibsted-grotesk';
 import { Link } from 'react-router-dom';
 import { SITE } from '../../data/common';
 import { SERVICES } from '../../data/serviceData';

@@ -1,3 +1,4 @@
+import '@fontsource-variable/schibsted-grotesk';
 import { Link } from 'react-router-dom';
 import {
   SOLUTIONS_HERO,

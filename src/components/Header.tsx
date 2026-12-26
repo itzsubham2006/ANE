@@ -156,14 +156,14 @@ export default function Header({ onOpenContact, floating = false, playing, onTog
                 );
               })}
               <li>
-                <button
-                  type="button"
-                  aria-haspopup="dialog"
-                  className="fg-mobile-menu__item"
-                  onClick={openContactFromMenu}
+                <Link
+                  to="/pricing"
+                  aria-current={pathname === '/pricing' ? 'page' : undefined}
+                  className={`fg-mobile-menu__item${pathname === '/pricing' ? ' is-active' : ''}`}
+                  onClick={() => setMenuOpen(false)}
                 >
                   Pricing
-                </button>
+                </Link>
               </li>
               <li>
                 <button

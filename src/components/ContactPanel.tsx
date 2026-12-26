@@ -7,9 +7,10 @@ import { Icon } from './Icons';
 interface ContactPanelProps {
   open: boolean;
   onClose: () => void;
+  initialForm?: boolean;
 }
 
-export default function ContactPanel({ open, onClose }: ContactPanelProps) {
+export default function ContactPanel({ open, onClose, initialForm = false }: ContactPanelProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [showQuickForm, setShowQuickForm] = useState(false);
@@ -19,13 +20,14 @@ export default function ContactPanel({ open, onClose }: ContactPanelProps) {
     if (!dialog) return;
 
     if (open && !dialog.open) {
+      setShowQuickForm(initialForm);
       dialog.showModal();
       headingRef.current?.focus();
     } else if (!open && dialog.open) {
       dialog.close();
       setShowQuickForm(false);
     }
-  }, [open]);
+  }, [open, initialForm]);
 
   useEffect(() => {
     if (dialogRef.current?.open) {

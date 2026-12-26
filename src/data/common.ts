@@ -44,6 +44,7 @@ export const SITE = {
       { label: 'About', href: '/about' },
       { label: 'Services', href: '/services' },
       { label: 'Solutions', href: '/solutions' },
+      { label: 'Pricing', href: '/pricing' },
       { label: 'Contact', href: '/contact' },
     ],
     ctaLabel: 'Get a Quote',
@@ -87,6 +88,7 @@ export const SITE = {
       { label: 'About Us', href: '/about' },
       { label: 'Services', href: '/services' },
       { label: 'Solutions', href: '/solutions' },
+      { label: 'Pricing', href: '/pricing' },
       { label: 'Contact Us', href: '/contact' },
     ],
     legalLinks: [
